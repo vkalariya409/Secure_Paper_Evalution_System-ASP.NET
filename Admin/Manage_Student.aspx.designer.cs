@@ -24,24 +24,6 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.Button btnAddStudent;
 
         /// <summary>
-        /// txtStudentSearch control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtStudentSearch;
-
-        /// <summary>
-        /// ddlDepartmentFilter control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlDepartmentFilter;
-
-        /// <summary>
         /// gvStudents control.
         /// </summary>
         /// <remarks>
@@ -49,42 +31,6 @@ namespace Secure_Paper_Evalution_System.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvStudents;
-
-        /// <summary>
-        /// hfStudentID control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfStudentID;
-
-        /// <summary>
-        /// lblEnrollment control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblEnrollment;
-
-        /// <summary>
-        /// txtEnrollment control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtEnrollment;
-
-        /// <summary>
-        /// rfvEnrollment control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvEnrollment;
 
         /// <summary>
         /// lblStudentName control.
@@ -141,67 +87,31 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvStudentEmail;
 
         /// <summary>
-        /// revStudentEmail control.
+        /// lblStudentPassword control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revStudentEmail;
+        protected global::System.Web.UI.WebControls.Label lblStudentPassword;
 
         /// <summary>
-        /// lblDepartment control.
+        /// txtStudentPassword control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblDepartment;
+        protected global::System.Web.UI.WebControls.TextBox txtStudentPassword;
 
         /// <summary>
-        /// ddlDepartment control.
+        /// rfvStudentPassword control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlDepartment;
-
-        /// <summary>
-        /// rfvDepartment control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvDepartment;
-
-        /// <summary>
-        /// lblSemester control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSemester;
-
-        /// <summary>
-        /// ddlSemester control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlSemester;
-
-        /// <summary>
-        /// rfvSemester control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvSemester;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvStudentPassword;
 
         /// <summary>
         /// btnSaveStudent control.

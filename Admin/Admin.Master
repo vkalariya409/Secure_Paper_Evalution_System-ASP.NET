@@ -105,7 +105,7 @@
                     <div class="sp-nav-item">
                         <asp:HyperLink ID="lnkEvaluators"
                             runat="server"
-                            NavigateUrl="~/Admin/Manage_Evaluator.aspx"
+                            NavigateUrl="~/Admin/Manage_Evalutor.aspx"
                             CssClass="sp-nav-link">
 
                             <i class="bi bi-pencil-square"></i>

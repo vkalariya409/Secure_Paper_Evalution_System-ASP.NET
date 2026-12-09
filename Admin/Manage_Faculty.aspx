@@ -35,52 +35,34 @@
                 <i class="bi bi-person-badge text-primary me-2"></i>
                 Faculty Directory
             </span>
-
-            <asp:TextBox ID="txtFacultySearch" runat="server"
-                CssClass="form-control form-control-sm"
-                Style="max-width: 260px;"
-                placeholder="Search faculty name or ID...">
-            </asp:TextBox>
         </div>
 
         <div class="card-body p-0">
-
             <div class="table-responsive">
 
                 <asp:GridView ID="gvFaculty" runat="server"
                     AutoGenerateColumns="False"
                     CssClass="table table-hover align-middle mb-0"
                     GridLines="None"
-                    DataKeyNames="EmployeeID"
+                    DataKeyNames="U_Id"
                     EmptyDataText="No faculty members found."
-                    ShowHeaderWhenEmpty="true">
+                    ShowHeaderWhenEmpty="true" OnRowCommand="gvFaculty_RowCommand">
 
                     <Columns>
 
-                        <asp:BoundField DataField="EmployeeID"
-                            HeaderText="Employee ID" />
+                        <asp:BoundField DataField="U_Id"
+                            HeaderText="Faculty ID" />
 
-                        <asp:BoundField DataField="FacultyName"
+                        <asp:BoundField DataField="FullName"
                             HeaderText="Faculty Name" />
 
                         <asp:BoundField DataField="Email"
                             HeaderText="Email" />
 
-                        <asp:TemplateField HeaderText="Department">
+                        <asp:TemplateField HeaderText="Role">
                             <ItemTemplate>
                                 <span class="badge-sp primary">
-                                    <%# Eval("Department") %>
-                                </span>
-                            </ItemTemplate>
-                        </asp:TemplateField>
-
-                        <asp:BoundField DataField="Designation"
-                            HeaderText="Designation" />
-
-                        <asp:TemplateField HeaderText="Status">
-                            <ItemTemplate>
-                                <span class="badge-sp success">
-                                    <%# Eval("Status") %>
+                                    <%# Eval("Role") %>
                                 </span>
                             </ItemTemplate>
                         </asp:TemplateField>
@@ -95,7 +77,7 @@
                                         CssClass="sp-action-btn edit"
                                         ToolTip="Edit"
                                         CommandName="EditFaculty"
-                                        CommandArgument='<%# Eval("EmployeeID") %>'
+                                        CommandArgument='<%# Eval("U_Id") %>'
                                         CausesValidation="false">
                                         <i class="bi bi-pencil"></i>
                                     </asp:LinkButton>
@@ -104,7 +86,7 @@
                                         CssClass="sp-action-btn delete"
                                         ToolTip="Delete"
                                         CommandName="DeleteFaculty"
-                                        CommandArgument='<%# Eval("EmployeeID") %>'
+                                        CommandArgument='<%# Eval("U_Id") %>'
                                         CausesValidation="false">
                                         <i class="bi bi-trash"></i>
                                     </asp:LinkButton>
@@ -133,27 +115,6 @@
         </div>
 
         <div class="card-body">
-
-            <asp:HiddenField ID="hfFacultyID" runat="server" />
-
-            <div class="mb-3">
-                <asp:Label ID="lblEmployeeID" runat="server"
-                    Text="Employee ID"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
-
-                <asp:TextBox ID="txtEmployeeID" runat="server"
-                    CssClass="form-control"
-                    placeholder="Enter Employee ID">
-                </asp:TextBox>
-
-                <asp:RequiredFieldValidator ID="rfvEmployeeID" runat="server"
-                    ControlToValidate="txtEmployeeID"
-                    ErrorMessage="Employee ID is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
-            </div>
 
             <div class="mb-3">
                 <asp:Label ID="lblFacultyName" runat="server"
@@ -192,80 +153,38 @@
                     CssClass="text-danger small"
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
-
-                <asp:RegularExpressionValidator ID="revEmail" runat="server"
-                    ControlToValidate="txtEmail"
-                    ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
-                    ErrorMessage="Enter a valid email address."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RegularExpressionValidator>
             </div>
 
-            <div class="row g-3">
+            <div class="mb-3">
+                <asp:Label ID="lblPassword" runat="server"
+                    Text="Password"
+                    CssClass="form-label fw-semibold small">
+                </asp:Label>
 
-                <div class="col-md-6">
+                <asp:TextBox ID="txtPassword" runat="server"
+                    CssClass="form-control"
+                    placeholder="Enter password">
+                </asp:TextBox>
 
-                    <asp:Label ID="lblDepartment" runat="server"
-                        Text="Department"
-                        CssClass="form-label fw-semibold small">
-                    </asp:Label>
-
-                    <asp:DropDownList ID="ddlDepartment" runat="server"
-                        CssClass="form-select">
-
-                        <asp:ListItem Text="Select Department" Value="" />
-                        <asp:ListItem Text="BCA" Value="BCA" />
-                        <asp:ListItem Text="MCA" Value="MCA" />
-                        <asp:ListItem Text="BBA" Value="BBA" />
-                        <asp:ListItem Text="B.Tech" Value="B.Tech" />
-
-                    </asp:DropDownList>
-
-                    <asp:RequiredFieldValidator ID="rfvDepartment" runat="server"
-                        ControlToValidate="ddlDepartment"
-                        InitialValue=""
-                        ErrorMessage="Please select a department."
-                        CssClass="text-danger small"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
-
-                </div>
-
-                <div class="col-md-6">
-
-                    <asp:Label ID="lblDesignation" runat="server"
-                        Text="Designation"
-                        CssClass="form-label fw-semibold small">
-                    </asp:Label>
-
-                    <asp:TextBox ID="txtDesignation" runat="server"
-                        CssClass="form-control"
-                        placeholder="Assistant Professor">
-                    </asp:TextBox>
-
-                    <asp:RequiredFieldValidator ID="rfvDesignation" runat="server"
-                        ControlToValidate="txtDesignation"
-                        ErrorMessage="Designation is required."
-                        CssClass="text-danger small"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
-
-                </div>
-
+                <asp:RequiredFieldValidator ID="rfvPassword" runat="server"
+                    ControlToValidate="txtPassword"
+                    ErrorMessage="Password is required."
+                    CssClass="text-danger small"
+                    Display="Dynamic">
+                </asp:RequiredFieldValidator>
             </div>
 
             <div class="mt-4">
-
                 <asp:Button ID="btnSaveFaculty" runat="server"
                     Text="Save Faculty"
-                    CssClass="btn btn-sp-primary" />
+                    CssClass="btn btn-sp-primary"
+                    OnClick="btnSaveFaculty_Click" />
 
                 <asp:Button ID="btnCancelFaculty" runat="server"
                     Text="Cancel"
                     CssClass="btn btn-sp-secondary ms-2"
-                    CausesValidation="false" />
-
+                    CausesValidation="false"
+                    OnClick="btnCancelFaculty_Click" />
             </div>
 
         </div>

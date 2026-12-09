@@ -31,73 +31,38 @@
     <div class="card">
 
         <div class="card-header flex-wrap gap-2">
-
             <span>
                 <i class="bi bi-mortarboard text-primary me-2"></i>
                 Registered Students
             </span>
-
-            <div class="d-flex gap-2">
-
-                <asp:TextBox ID="txtStudentSearch" runat="server"
-                    CssClass="form-control form-control-sm"
-                    placeholder="Search name or enrollment...">
-                </asp:TextBox>
-
-                <asp:DropDownList ID="ddlDepartmentFilter" runat="server"
-                    CssClass="form-select form-select-sm"
-                    Style="width: 140px;">
-
-                    <asp:ListItem Text="All Depts" Value="" />
-                    <asp:ListItem Text="BCA" Value="BCA" />
-                    <asp:ListItem Text="MCA" Value="MCA" />
-                    <asp:ListItem Text="BBA" Value="BBA" />
-                    <asp:ListItem Text="B.Tech" Value="B.Tech" />
-
-                </asp:DropDownList>
-
-            </div>
-
         </div>
 
         <div class="card-body p-0">
-
             <div class="table-responsive">
 
                 <asp:GridView ID="gvStudents" runat="server"
                     AutoGenerateColumns="False"
                     CssClass="table table-hover align-middle mb-0"
                     GridLines="None"
-                    DataKeyNames="StudentID"
+                    DataKeyNames="U_Id"
                     EmptyDataText="No students found."
-                    ShowHeaderWhenEmpty="true">
+                    ShowHeaderWhenEmpty="true" OnRowCommand="gvStudents_RowCommand">
 
                     <Columns>
 
-                        <asp:BoundField DataField="EnrollmentNumber"
-                            HeaderText="Enrollment No." />
+                        <asp:BoundField DataField="U_Id"
+                            HeaderText="Student ID" />
 
-                        <asp:BoundField DataField="StudentName"
+                        <asp:BoundField DataField="FullName"
                             HeaderText="Student Name" />
 
                         <asp:BoundField DataField="Email"
                             HeaderText="Email" />
 
-                        <asp:TemplateField HeaderText="Department">
+                        <asp:TemplateField HeaderText="Role">
                             <ItemTemplate>
                                 <span class="badge-sp primary">
-                                    <%# Eval("Department") %>
-                                </span>
-                            </ItemTemplate>
-                        </asp:TemplateField>
-
-                        <asp:BoundField DataField="Semester"
-                            HeaderText="Semester" />
-
-                        <asp:TemplateField HeaderText="Status">
-                            <ItemTemplate>
-                                <span class="badge-sp success">
-                                    <%# Eval("Status") %>
+                                    <%# Eval("Role") %>
                                 </span>
                             </ItemTemplate>
                         </asp:TemplateField>
@@ -112,7 +77,7 @@
                                         CssClass="sp-action-btn edit"
                                         ToolTip="Edit"
                                         CommandName="EditStudent"
-                                        CommandArgument='<%# Eval("StudentID") %>'
+                                        CommandArgument='<%# Eval("U_Id") %>'
                                         CausesValidation="false">
                                         <i class="bi bi-pencil"></i>
                                     </asp:LinkButton>
@@ -121,7 +86,7 @@
                                         CssClass="sp-action-btn delete"
                                         ToolTip="Delete"
                                         CommandName="DeleteStudent"
-                                        CommandArgument='<%# Eval("StudentID") %>'
+                                        CommandArgument='<%# Eval("U_Id") %>'
                                         CausesValidation="false">
                                         <i class="bi bi-trash"></i>
                                     </asp:LinkButton>
@@ -135,7 +100,6 @@
                 </asp:GridView>
 
             </div>
-
         </div>
 
     </div>
@@ -153,31 +117,7 @@
 
         <div class="card-body">
 
-            <asp:HiddenField ID="hfStudentID" runat="server" />
-
             <div class="mb-3">
-
-                <asp:Label ID="lblEnrollment" runat="server"
-                    Text="Enrollment Number"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
-
-                <asp:TextBox ID="txtEnrollment" runat="server"
-                    CssClass="form-control"
-                    placeholder="Enter Enrollment Number">
-                </asp:TextBox>
-
-                <asp:RequiredFieldValidator ID="rfvEnrollment" runat="server"
-                    ControlToValidate="txtEnrollment"
-                    ErrorMessage="Enrollment Number is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
-
-            </div>
-
-            <div class="mb-3">
-
                 <asp:Label ID="lblStudentName" runat="server"
                     Text="Full Name"
                     CssClass="form-label fw-semibold small">
@@ -194,11 +134,9 @@
                     CssClass="text-danger small"
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
-
             </div>
 
             <div class="mb-3">
-
                 <asp:Label ID="lblStudentEmail" runat="server"
                     Text="Email Address"
                     CssClass="form-label fw-semibold small">
@@ -216,88 +154,38 @@
                     CssClass="text-danger small"
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
-
-                <asp:RegularExpressionValidator ID="revStudentEmail" runat="server"
-                    ControlToValidate="txtStudentEmail"
-                    ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
-                    ErrorMessage="Enter a valid email address."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RegularExpressionValidator>
-
             </div>
 
-            <div class="row g-3">
+            <div class="mb-3">
+                <asp:Label ID="lblStudentPassword" runat="server"
+                    Text="Password"
+                    CssClass="form-label fw-semibold small">
+                </asp:Label>
 
-                <div class="col-6">
+                <asp:TextBox ID="txtStudentPassword" runat="server"
+                    CssClass="form-control"
+                    placeholder="Enter password">
+                </asp:TextBox>
 
-                    <asp:Label ID="lblDepartment" runat="server"
-                        Text="Department"
-                        CssClass="form-label fw-semibold small">
-                    </asp:Label>
-
-                    <asp:DropDownList ID="ddlDepartment" runat="server"
-                        CssClass="form-select">
-
-                        <asp:ListItem Text="Select Department" Value="" />
-                        <asp:ListItem Text="BCA" Value="BCA" />
-                        <asp:ListItem Text="MCA" Value="MCA" />
-                        <asp:ListItem Text="BBA" Value="BBA" />
-                        <asp:ListItem Text="B.Tech" Value="B.Tech" />
-
-                    </asp:DropDownList>
-
-                    <asp:RequiredFieldValidator ID="rfvDepartment" runat="server"
-                        ControlToValidate="ddlDepartment"
-                        InitialValue=""
-                        ErrorMessage="Please select a department."
-                        CssClass="text-danger small"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
-
-                </div>
-
-                <div class="col-6">
-
-                    <asp:Label ID="lblSemester" runat="server"
-                        Text="Semester"
-                        CssClass="form-label fw-semibold small">
-                    </asp:Label>
-
-                    <asp:DropDownList ID="ddlSemester" runat="server"
-                        CssClass="form-select">
-
-                        <asp:ListItem Text="Select Semester" Value="" />
-                        <asp:ListItem Text="Sem 1" Value="Sem 1" />
-                        <asp:ListItem Text="Sem 2" Value="Sem 2" />
-                        <asp:ListItem Text="Sem 3" Value="Sem 3" />
-                        <asp:ListItem Text="Sem 4" Value="Sem 4" />
-
-                    </asp:DropDownList>
-
-                    <asp:RequiredFieldValidator ID="rfvSemester" runat="server"
-                        ControlToValidate="ddlSemester"
-                        InitialValue=""
-                        ErrorMessage="Please select a semester."
-                        CssClass="text-danger small"
-                        Display="Dynamic">
-                    </asp:RequiredFieldValidator>
-
-                </div>
-
+                <asp:RequiredFieldValidator ID="rfvStudentPassword" runat="server"
+                    ControlToValidate="txtStudentPassword"
+                    ErrorMessage="Password is required."
+                    CssClass="text-danger small"
+                    Display="Dynamic">
+                </asp:RequiredFieldValidator>
             </div>
 
             <div class="mt-4">
-
                 <asp:Button ID="btnSaveStudent" runat="server"
                     Text="Save Student"
-                    CssClass="btn btn-sp-primary" />
+                    CssClass="btn btn-sp-primary"
+                    OnClick="btnSaveStudent_Click" />
 
                 <asp:Button ID="btnCancelStudent" runat="server"
                     Text="Cancel"
                     CssClass="btn btn-sp-secondary ms-2"
-                    CausesValidation="false" />
-
+                    CausesValidation="false"
+                    OnClick="btnCancelStudent_Click" />
             </div>
 
         </div>
