@@ -28,7 +28,21 @@ namespace Secure_Paper_Evalution_System
         }
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            if (txtIdentifier.Text != "" && txtPassword.Text != "")
+            if (ddlRole.SelectedValue.ToLower() == "admin")
+            {
+                if (txtIdentifier.Text.Trim() == "admin@gmail.com" && txtPassword.Text.Trim() == "admin123")
+                {
+                    Session["unm"] = txtIdentifier.Text.Trim();
+                    Response.Redirect("Admin/Dashboard.aspx");
+                }
+                else
+                {
+                    Response.Write("<script>alert('Invalid Admin Email or password')</script>");
+                }
+
+
+            }
+            else
             {
                 con = new SqlConnection();
                 con = cs.getcon();
@@ -37,11 +51,7 @@ namespace Secure_Paper_Evalution_System
                 if (count > 0)
                 {
                     Session["unm"] = txtIdentifier.Text;
-                    if (ddlRole.SelectedValue == "admin")
-                    {
-                        Response.Redirect("Admin/Dashboard.aspx");
-                    }
-                    else if (ddlRole.SelectedValue == "faculty")
+                    if (ddlRole.SelectedValue == "faculty")
                     {
                         Response.Redirect("Faculty/Dashboard.aspx");
                     }
