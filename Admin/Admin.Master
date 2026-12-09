@@ -1,0 +1,347 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="Secure_Paper_Evalution_System.Admin.Admin" %>
+
+<!DOCTYPE html>
+
+<html lang="en" data-bs-theme="light">
+<head runat="server">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        <asp:ContentPlaceHolder ID="TitleContent" runat="server">
+            Admin Dashboard - SecurePaper
+        </asp:ContentPlaceHolder>
+    </title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+        rel="stylesheet" />
+
+    <!-- Project CSS -->
+    <link href="~/assets/css/style.css" rel="stylesheet" runat="server" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+<body>
+
+    <form id="form1" runat="server">
+
+        <!-- Main Application Layout -->
+        <div class="sp-app-layout">
+
+            <!-- ================= SIDEBAR ================= -->
+
+            <aside class="sp-sidebar">
+
+                <!-- Brand -->
+                <div class="sp-sidebar-brand">
+
+                    <div class="sp-brand-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+
+                    <span>SecurePaper</span>
+
+                </div>
+
+                <!-- Sidebar Menu -->
+                <div class="sp-sidebar-menu">
+
+                    <div class="sp-sidebar-header">
+                        Admin Panel
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkDashboard"
+                            runat="server"
+                            NavigateUrl="~/Admin/Dashboard.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-speedometer2"></i>
+                            Dashboard
+
+                        </asp:HyperLink>
+                    </div>
+
+
+                    <!-- User Management -->
+                    <div class="sp-sidebar-header">
+                        User Management
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkStudents"
+                            runat="server"
+                            NavigateUrl="~/Admin/Manage_Student.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-mortarboard"></i>
+                            Manage Students
+
+                        </asp:HyperLink>
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkFaculty"
+                            runat="server"
+                            NavigateUrl="~/Admin/Manage_Faculty.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-person-badge"></i>
+                            Manage Faculty
+
+                        </asp:HyperLink>
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkEvaluators"
+                            runat="server"
+                            NavigateUrl="~/Admin/Manage_Evaluator.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-pencil-square"></i>
+                            Manage Evaluators
+
+                        </asp:HyperLink>
+                    </div>
+
+
+                    <!-- Academic Setup -->
+                    <div class="sp-sidebar-header">
+                        Academic Setup
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkDepartments"
+                            runat="server"
+                            NavigateUrl="~/Admin/Manage_Departments.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-building"></i>
+                            Manage Departments
+
+                        </asp:HyperLink>
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkSubjects"
+                            runat="server"
+                            NavigateUrl="~/Admin/ManageSubjects.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-journal-text"></i>
+                            Manage Subjects
+
+                        </asp:HyperLink>
+                    </div>
+
+
+                    <!-- Examinations -->
+                    <div class="sp-sidebar-header">
+                        Examinations
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkExams"
+                            runat="server"
+                            NavigateUrl="~/Admin/Manage_Exams.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-card-checklist"></i>
+                            Manage Exams
+
+                        </asp:HyperLink>
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkPaperApproval"
+                            runat="server"
+                            NavigateUrl="~/Admin/PaperApproval.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-file-earmark-lock"></i>
+                            Paper Approval
+
+                        </asp:HyperLink>
+                    </div>
+
+                    <div class="sp-nav-item">
+                        <asp:HyperLink ID="lnkExamMonitoring"
+                            runat="server"
+                            NavigateUrl="~/Admin/ExamMonitoring.aspx"
+                            CssClass="sp-nav-link">
+
+                            <i class="bi bi-display"></i>
+                            Exam Monitoring
+
+                        </asp:HyperLink>
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- ================= MAIN WRAPPER ================= -->
+
+            <div class="sp-main-wrapper">
+
+
+                <!-- ================= TOP NAVBAR ================= -->
+
+                <header class="sp-navbar">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div>
+                            <span class="fw-bold text-dark">
+                                Admin Dashboard
+                            </span>
+
+                            <span class="text-muted small d-none d-sm-inline ms-2">
+                                / Overview
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Navbar Right -->
+                    <div class="sp-navbar-right">
+
+                        <div class="sp-user-profile">
+
+                            <div class="sp-avatar d-flex align-items-center justify-content-center">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+
+                            <div class="sp-user-info d-none d-md-block">
+
+                                <div class="sp-user-name">
+                                    <asp:LoginName ID="AdminLoginName"
+                                        runat="server" />
+                                </div>
+
+                                <div class="sp-user-role">
+                                    Exam Controller
+                                </div>
+
+                            </div>
+
+                            <i class="bi bi-chevron-down small text-muted"></i>
+
+                        </div>
+
+                        <asp:HyperLink ID="lnkProfile"
+                            runat="server"
+                            NavigateUrl="~/Admin/Profile.aspx"
+                            CssClass="btn btn-sm btn-light border">
+
+                            <i class="bi bi-person"></i>
+
+                        </asp:HyperLink>
+
+                        <asp:HyperLink ID="lnkLogout"
+                            runat="server"
+                            NavigateUrl="~/Login.aspx"
+                            CssClass="btn btn-sm btn-light border text-danger">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                        </asp:HyperLink>
+
+                    </div>
+
+                </header>
+
+
+                <!-- ================= PAGE HEADER ================= -->
+
+                <div class="sp-page-header">
+
+                    <div>
+
+                        <h1 class="sp-page-title">
+
+                            <asp:ContentPlaceHolder ID="PageTitle"
+                                runat="server">
+
+                                Admin Dashboard
+
+                            </asp:ContentPlaceHolder>
+
+                        </h1>
+
+                        <nav aria-label="breadcrumb">
+
+                            <ol class="breadcrumb mb-0">
+
+                                <li class="breadcrumb-item">
+
+                                    <asp:HyperLink ID="lnkAdmin"
+                                        runat="server"
+                                        NavigateUrl="~/Admin/Dashboard.aspx">
+
+                                        Admin
+
+                                    </asp:HyperLink>
+
+                                </li>
+
+                                <li class="breadcrumb-item active">
+
+                                    <asp:ContentPlaceHolder ID="BreadcrumbContent"
+                                        runat="server">
+
+                                        Dashboard
+
+                                    </asp:ContentPlaceHolder>
+
+                                </li>
+
+                            </ol>
+
+                        </nav>
+
+                    </div>
+
+
+                    <!-- Page Action Buttons -->
+                    <div class="d-flex gap-2">
+
+                        <asp:ContentPlaceHolder ID="PageActions"
+                            runat="server">
+                        </asp:ContentPlaceHolder>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= PAGE CONTENT ================= -->
+
+                <div class="sp-content">
+
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1"
+                        runat="server">
+                    </asp:ContentPlaceHolder>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</body>
+</html>
