@@ -78,6 +78,10 @@
     <Content Include="Admin\Manage_Subject.aspx" />
     <Content Include="Admin\Paper_Approval.aspx" />
     <Content Include="Admin\Profile.aspx" />
+    <Content Include="App_Data\Sp_db.mdf" />
+    <Content Include="App_Data\Sp_db_log.ldf">
+      <DependentUpon>Sp_db.mdf</DependentUpon>
+    </Content>
     <Content Include="assets\css\style.css" />
     <Content Include="assets\js\charts.js" />
     <Content Include="assets\js\main.js" />
@@ -421,9 +425,7 @@
       <DependentUpon>Web.config</DependentUpon>
     </None>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="App_Data\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

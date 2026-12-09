@@ -26,6 +26,19 @@ namespace Secure_Paper_Evalution_System
             return con;
         }
 
+        public void insert(string role, string name, string email, string password)
+        {
+            cmd = new SqlCommand(
+                "INSERT INTO User_tbl (Role, FullName, Email, Password) VALUES ('"+role+"', '"+name+"', '"+email+"', '"+password+"')",con);
+           
+            cmd.ExecuteNonQuery();
+            
+
+
+
+
+        }
+
 
     }
 }

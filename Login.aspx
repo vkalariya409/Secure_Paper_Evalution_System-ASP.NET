@@ -54,8 +54,7 @@
             </div>
 
             <div class="d-grid mt-4">
-                <asp:Button ID="btnLogin" runat="server" Text="Sign In" CssClass="btn btn-sp-primary py-2" />
-            </div>
+<asp:Button ID="btnLogin" runat="server" Text="Sign In" CssClass="btn btn-sp-primary py-2" OnClick="btnLogin_Click" />            </div>
 
             <div class="mt-4 pt-3 border-top text-center">
                 <p class="small text-muted mb-2">
