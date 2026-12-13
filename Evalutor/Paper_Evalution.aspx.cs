@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
@@ -21,22 +20,47 @@ namespace Secure_Paper_Evalution_System.Evalutor
             con = emp.getcon();
         }
 
+        void generateAndSendOtp()
+        {
+            startcon();
+
+            Random rnd = new Random();
+            string otp = rnd.Next(100000, 999999).ToString();
+
+            Session["EvalOtp"] = otp;
+            Session["EvalOtpExpiry"] = DateTime.Now.AddMinutes(5);
+
+            string evaluatorEmail = "vkalariya409@rku.ac.in";
+            if (Session["unm"] != null)
+            {
+                da = new SqlDataAdapter("select Email from User_tbl where FullName='" + Session["unm"].ToString() + "' or Email='" + Session["unm"].ToString() + "'", con);
+                ds = new DataSet();
+                da.Fill(ds);
+                if (ds.Tables[0].Rows.Count > 0 && ds.Tables[0].Rows[0]["Email"].ToString() != "")
+                {
+                    evaluatorEmail = ds.Tables[0].Rows[0]["Email"].ToString();
+                }
+            }
+
+            bool isSent = emp.SendOtpEmail(evaluatorEmail, otp);
+
+            if (isSent)
+            {
+                lblOtpMessage.Text = "OTP has been sent to your email: <b>" + evaluatorEmail + "</b>";
+            }
+            else
+            {
+                lblOtpMessage.Text = "Demo OTP for <b>" + evaluatorEmail + "</b>: <b class='text-primary fs-5'>" + otp + "</b>";
+            }
+
+            lblOtpError.Visible = false;
+        }
+
         void loadEvaluationWorkspace()
         {
             startcon();
 
-            string query = @"select top 1 
-                                qr.ResultID,
-                                qr.StudentName,
-                                qr.TotalMarks,
-                                qr.ObtainedMarks,
-                                qp.PaperID,
-                                qp.PaperName,
-                                qp.Subject,
-                                qp.ExamType,
-                                qp.FilePath
-                             from QuizResult_tbl qr
-                             inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID";
+            string query = "select top 1 qr.ResultID, qr.StudentName, qr.EnrollmentNo, qr.SubmittedDate, qr.TotalMarks, qr.ObtainedMarks, qr.TheoryAnswer, qp.PaperID, qp.PaperName, qp.Subject, qp.ExamType, qp.FilePath from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID";
 
             if (Request.QueryString["id"] != null)
             {
@@ -54,9 +78,9 @@ namespace Secure_Paper_Evalution_System.Evalutor
 
             if (ds.Tables[0].Rows.Count == 0)
             {
-                lblNoQuestions.Visible = true;
                 lblNoPdf.Visible = true;
-                ifrAnswerSheet.Visible = false;
+                ifrQuestionPaper.Visible = false;
+                lblStudentSubmittedAnswer.Text = "No theory submission found.";
                 return;
             }
 
@@ -73,44 +97,32 @@ namespace Secure_Paper_Evalution_System.Evalutor
 
             lblScriptID.Text = "SCR-" + resultId;
             lblStudentInfo.Text = row["StudentName"].ToString();
+            lblEnrollmentNo.Text = row["EnrollmentNo"] != DBNull.Value ? row["EnrollmentNo"].ToString() : "-";
+            lblSubmittedDate.Text = row["SubmittedDate"] != DBNull.Value ? row["SubmittedDate"].ToString() : "-";
             lblSubjectInfo.Text = row["Subject"].ToString();
             lblExamInfo.Text = row["PaperName"].ToString() + " (" + row["ExamType"].ToString() + ")";
 
-            lblMaximumMarks.Text = maxMarks.ToString();
+            txtMaxMarks.Text = maxMarks.ToString();
+            txtObtainedMarks.Text = obtainedMarks.ToString();
             lblTotalMaximumMarks.Text = maxMarks.ToString();
 
-            DataTable dtQ = new DataTable();
-            dtQ.Columns.Add("QuestionTitle");
-            dtQ.Columns.Add("ExpectedAnswer");
-            dtQ.Columns.Add("MaximumMarks");
-            dtQ.Columns.Add("MarksAwarded");
-
-            double perQMax = Math.Round(maxMarks / 5.0, 1);
-            double perQAwarded = Math.Round(obtainedMarks / 5.0, 1);
-
-            for (int q = 1; q <= 5; q++)
+            // Right Side: Student Submitted Theory Answer
+            string ans = row["TheoryAnswer"] != DBNull.Value ? row["TheoryAnswer"].ToString().Trim() : "";
+            if (ans != "")
             {
-                dtQ.Rows.Add(
-                    "Question " + q + " (" + row["ExamType"].ToString() + " Section)",
-                    "Evaluate conceptual clarity, syntax/steps accuracy, and final output as per approved marking scheme.",
-                    perQMax.ToString(),
-                    perQAwarded.ToString()
-                );
+                lblStudentSubmittedAnswer.Text = Server.HtmlEncode(ans);
+            }
+            else
+            {
+                lblStudentSubmittedAnswer.Text = "<span class='text-muted fst-italic'>Student submitted blank answer sheet (or submitted before TheoryAnswer column was added).</span>";
             }
 
-            dlQuestionPaper.DataSource = dtQ;
-            dlQuestionPaper.DataBind();
-
-            dlQuestionMarks.DataSource = dtQ;
-            dlQuestionMarks.DataBind();
-
-            // Right Pane: Decrypt & Load PDF in Iframe
+            // Left Side: Decrypt & Load Question Paper PDF
             string rawPath = row["FilePath"] != DBNull.Value ? row["FilePath"].ToString() : "";
             if (rawPath != "")
             {
                 string fullPath = Server.MapPath(rawPath);
                 lblPdfName.Text = Path.GetFileName(rawPath);
-                lblPdfDetails.Text = "AES-256 Protected Document | " + row["PaperName"].ToString();
 
                 if (File.Exists(fullPath))
                 {
@@ -118,24 +130,24 @@ namespace Secure_Paper_Evalution_System.Evalutor
                     {
                         byte[] pdfBytes = emp.DecryptFileToBytes(fullPath);
                         string base64Pdf = Convert.ToBase64String(pdfBytes);
-                        ifrAnswerSheet.Attributes["src"] = "data:application/pdf;base64," + base64Pdf + "#toolbar=0";
+                        ifrQuestionPaper.Attributes["src"] = "data:application/pdf;base64," + base64Pdf + "#toolbar=0";
                     }
                     else
                     {
-                        ifrAnswerSheet.Attributes["src"] = ResolveUrl(rawPath) + "#toolbar=0";
+                        ifrQuestionPaper.Attributes["src"] = ResolveUrl(rawPath) + "#toolbar=0";
                     }
-                    ifrAnswerSheet.Visible = true;
+                    ifrQuestionPaper.Visible = true;
                     lblNoPdf.Visible = false;
                 }
                 else
                 {
-                    ifrAnswerSheet.Visible = false;
+                    ifrQuestionPaper.Visible = false;
                     lblNoPdf.Visible = true;
                 }
             }
             else
             {
-                ifrAnswerSheet.Visible = false;
+                ifrQuestionPaper.Visible = false;
                 lblNoPdf.Visible = true;
             }
 
@@ -158,56 +170,94 @@ namespace Secure_Paper_Evalution_System.Evalutor
             lblResultStatus.Text = pct >= 40 ? "Pass" : "Fail";
         }
 
-        double calculateAndSaveMarks()
+        double calculateAndSaveMarks(bool saveToDb)
         {
-            double totalAwarded = 0;
             double maxMarks = ViewState["MaxMarks"] != null ? Convert.ToDouble(ViewState["MaxMarks"]) : 100;
+            double obtained = 0;
 
-            foreach (DataListItem item in dlQuestionMarks.Items)
+            if (txtObtainedMarks.Text.Trim() != "")
             {
-                TextBox txt = item.FindControl("txtMarksAwarded") as TextBox;
-                if (txt != null && txt.Text.Trim() != "")
-                {
-                    double val;
-                    if (double.TryParse(txt.Text.Trim(), out val))
-                    {
-                        totalAwarded += val;
-                    }
-                }
+                double.TryParse(txtObtainedMarks.Text.Trim(), out obtained);
             }
 
-            if (totalAwarded > maxMarks) totalAwarded = maxMarks;
+            if (obtained < 0) obtained = 0;
+            if (obtained > maxMarks) obtained = maxMarks;
 
-            updateSummaryLabels(totalAwarded, maxMarks);
+            txtObtainedMarks.Text = obtained.ToString();
+            updateSummaryLabels(obtained, maxMarks);
 
-            if (ViewState["ResultID"] != null)
+            if (saveToDb && ViewState["ResultID"] != null)
             {
                 startcon();
                 int rid = Convert.ToInt32(ViewState["ResultID"]);
-                cmd = new SqlCommand("update QuizResult_tbl set ObtainedMarks=" + totalAwarded + " where ResultID=" + rid, con);
+                cmd = new SqlCommand("update QuizResult_tbl set ObtainedMarks=" + obtained + " where ResultID=" + rid, con);
                 cmd.ExecuteNonQuery();
             }
 
-            return totalAwarded;
+            return obtained;
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                loadEvaluationWorkspace();
+                pnlOtpVerification.Visible = true;
+                pnlEvaluationWorkspace.Visible = false;
+                generateAndSendOtp();
             }
+        }
+
+        protected void btnVerifyOtp_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string enteredOtp = txtOtpInput.Text.Trim();
+                if (enteredOtp == "")
+                {
+                    lblOtpError.Text = "Please enter the 6-digit OTP.";
+                    lblOtpError.Visible = true;
+                    return;
+                }
+
+                if (Session["EvalOtp"] != null && enteredOtp == Session["EvalOtp"].ToString())
+                {
+                    pnlOtpVerification.Visible = false;
+                    pnlEvaluationWorkspace.Visible = true;
+                    loadEvaluationWorkspace();
+                }
+                else
+                {
+                    lblOtpError.Text = "Invalid OTP! Please check and try again.";
+                    lblOtpError.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                lblOtpError.Text = "Error: " + ex.Message;
+                lblOtpError.Visible = true;
+            }
+        }
+
+        protected void btnResendOtp_Click(object sender, EventArgs e)
+        {
+            txtOtpInput.Text = "";
+            generateAndSendOtp();
+        }
+
+        protected void btnCalculate_Click(object sender, EventArgs e)
+        {
+            calculateAndSaveMarks(false);
         }
 
         protected void btnSaveEvaluation_Click(object sender, EventArgs e)
         {
-            calculateAndSaveMarks();
+            calculateAndSaveMarks(true);
             Response.Write("<script>alert('Evaluation marks saved successfully!');</script>");
         }
 
         protected void btnFinalizeEvaluation_Click(object sender, EventArgs e)
         {
-            calculateAndSaveMarks();
+            calculateAndSaveMarks(true);
             Response.Write("<script>alert('Evaluation finalized and published!');window.location='Answer_Sheets.aspx';</script>");
         }
     }

@@ -1,13 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Data.SqlClient;
-using System.Data;
 using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text;
-using System.IO;
+using System.Web;
+using System.Net;
+using System.Net.Mail;
 
 namespace Secure_Paper_Evalution_System
 {
@@ -398,6 +402,38 @@ namespace Secure_Paper_Evalution_System
         {
             cmd = new SqlCommand("insert into QuestionPaper_tbl (PaperName, FacultyName, Subject, ExamType, UploadDate, EncryptionStatus, ApprovalStatus, FilePath, ExamDate, StartTime, EndTime) values ('" + paperName + "', '" + facultyName + "', '" + subject + "', '" + examType + "', '" + uploadDate + "', 'Encrypted', 'Pending', '" + filePath + "', '" + examDate + "', '" + startTime + "', '" + endTime + "')", con);
             cmd.ExecuteNonQuery();
+        }
+
+        public void delete_paper(int id)
+        {
+            cmd = new SqlCommand("delete from QuizQuestion_tbl where PaperID='" + id + "'", con);
+            cmd.ExecuteNonQuery();
+
+            cmd = new SqlCommand("delete from QuestionPaper_tbl where PaperID='" + id + "'", con);
+            cmd.ExecuteNonQuery();
+        }
+        // Send OTP to Evaluator's Email 
+        public bool SendOtpEmail(string toEmail, string otp)
+        {
+            try
+            {
+                MailMessage mail = new MailMessage();
+                mail.From = new MailAddress("vkalariya238@gmail.com"); 
+                mail.To.Add(toEmail);
+                mail.Subject = "Paper Evaluation OTP - Secure Paper Evaluation System";
+                mail.Body = "Hello,\n\nYour 6-digit OTP to unlock the answer sheet is: " + otp + "\n\nNote: This OTP is valid for 5 minutes.";
+
+                SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
+                smtp.Credentials = new NetworkCredential("kalariya238@gmail.com", "iacj aiyy pmyp xect"); // Gmail App Password
+                smtp.EnableSsl = true;
+                smtp.Send(mail);
+
+                return true; //send email succesfully
+            }
+            catch
+            {
+                return false; // If there is no internet or the password is not set, return false
+            }
         }
     }
 }

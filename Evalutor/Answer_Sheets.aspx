@@ -92,7 +92,7 @@
                             <ItemTemplate>
 
                                 <asp:HyperLink ID="lnkEvaluate" runat="server"
-                                    NavigateUrl='<%# Eval("AnswerSheetID", "~/Evalutor/Paper_Evaluation.aspx?id={0}") %>'
+                                    NavigateUrl='<%# Eval("AnswerSheetID", "~/Evalutor/Paper_Evalution.aspx?id={0}") %>'
                                     CssClass="btn btn-sm btn-sp-primary">
 
                                     <i class="bi bi-layout-split"></i>

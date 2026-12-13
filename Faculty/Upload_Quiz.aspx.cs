@@ -179,7 +179,7 @@ namespace Secure_Paper_Evalution_System.Faculty
             // 1. User_bl mathi QuestionPaper_tbl ma insert kari PaperID 
             int paperId = emp.insert_quiz_paper(txtExamName.Text, facultyName, ddlSubject.SelectedValue, uploadDate, txtExamDate.Text, txtStartTime.Text, txtEndTime.Text);
 
-            // 2. User_bl mathi badha questions Encrypt kari QuizQuestion_tbl ma save 
+            // 2. User_bl mathi badha questions Encrypt kari QuizQuestion_tbl ma save k
             for (int i = 0; i < dt.Rows.Count; i++)
             {
                 emp.insert_quiz_question(

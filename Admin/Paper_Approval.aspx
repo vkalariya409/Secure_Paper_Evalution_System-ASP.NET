@@ -78,21 +78,11 @@
 
                     <Columns>
 
-                        <asp:BoundField DataField="PaperName"
-                            HeaderText="Paper Name" />
-
-                        <asp:BoundField DataField="FacultyName"
-                            HeaderText="Faculty Name" />
-
-                        <asp:BoundField DataField="Subject"
-                            HeaderText="Subject" />
-
-                        <asp:BoundField DataField="ExamType"
-                            HeaderText="Exam Type" />
-
-                        <asp:BoundField DataField="UploadDate"
-                            HeaderText="Upload Date"
-                            DataFormatString="{0:dd-MM-yyyy}" />
+                        <asp:BoundField DataField="PaperName" HeaderText="Paper Name" />
+                        <asp:BoundField DataField="FacultyName" HeaderText="Faculty Name" />
+                        <asp:BoundField DataField="Subject" HeaderText="Subject" />
+                        <asp:BoundField DataField="ExamType" HeaderText="Exam Type" />
+                        <asp:BoundField DataField="UploadDate" HeaderText="Upload Date" DataFormatString="{0:dd-MM-yyyy}" />
 
                         <asp:TemplateField HeaderText="Encryption Status">
                             <ItemTemplate>
@@ -144,6 +134,16 @@
                                         <i class="bi bi-x-lg"></i>
                                     </asp:LinkButton>
 
+                                    <asp:LinkButton ID="btnDeletePaper" runat="server"
+                                        CssClass="sp-action-btn delete"
+                                        ToolTip="Delete Paper"
+                                        CommandName="DeletePaper"
+                                        CommandArgument='<%# Eval("PaperID") %>'
+                                        OnClientClick="return confirm('Are you sure you want to permanently delete this paper?');"
+                                        CausesValidation="false">
+                                        <i class="bi bi-trash"></i>
+                                    </asp:LinkButton>
+
                                 </div>
 
                             </ItemTemplate>
@@ -178,95 +178,42 @@
                     <div class="row g-3">
 
                         <div class="col-md-6">
-                            <asp:Label ID="lblPaperName" runat="server"
-                                Text="Paper Name"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtPaperName" runat="server"
-                                CssClass="form-control"
-                                ReadOnly="true">
-                            </asp:TextBox>
+                            <asp:Label ID="lblPaperName" runat="server" Text="Paper Name" CssClass="form-label fw-semibold small"></asp:Label>
+                            <asp:TextBox ID="txtPaperName" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <div class="col-md-6">
-                            <asp:Label ID="lblFacultyName" runat="server"
-                                Text="Faculty Name"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtFacultyName" runat="server"
-                                CssClass="form-control"
-                                ReadOnly="true">
-                            </asp:TextBox>
+                            <asp:Label ID="lblFacultyName" runat="server" Text="Faculty Name" CssClass="form-label fw-semibold small"></asp:Label>
+                            <asp:TextBox ID="txtFacultyName" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <div class="col-md-6">
-                            <asp:Label ID="lblPaperSubject" runat="server"
-                                Text="Subject"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtPaperSubject" runat="server"
-                                CssClass="form-control"
-                                ReadOnly="true">
-                            </asp:TextBox>
+                            <asp:Label ID="lblPaperSubject" runat="server" Text="Subject" CssClass="form-label fw-semibold small"></asp:Label>
+                            <asp:TextBox ID="txtPaperSubject" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <div class="col-md-6">
-                            <asp:Label ID="lblExamType" runat="server"
-                                Text="Exam Type"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtExamType" runat="server"
-                                CssClass="form-control"
-                                ReadOnly="true">
-                            </asp:TextBox>
+                            <asp:Label ID="lblExamType" runat="server" Text="Exam Type" CssClass="form-label fw-semibold small"></asp:Label>
+                            <asp:TextBox ID="txtExamType" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <div class="col-md-6">
-                            <asp:Label ID="lblUploadDate" runat="server"
-                                Text="Upload Date"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtUploadDate" runat="server"
-                                CssClass="form-control"
-                                ReadOnly="true">
-                            </asp:TextBox>
+                            <asp:Label ID="lblUploadDate" runat="server" Text="Upload Date" CssClass="form-label fw-semibold small"></asp:Label>
+                            <asp:TextBox ID="txtUploadDate" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <div class="col-md-6">
-                            <asp:Label ID="lblEncryptionStatus" runat="server"
-                                Text="Encryption Status"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtEncryptionStatus" runat="server"
-                                CssClass="form-control"
-                                ReadOnly="true">
-                            </asp:TextBox>
+                            <asp:Label ID="lblEncryptionStatus" runat="server" Text="Encryption Status" CssClass="form-label fw-semibold small"></asp:Label>
+                            <asp:TextBox ID="txtEncryptionStatus" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <div class="col-md-6">
-                            <asp:Label ID="lblApprovalStatus" runat="server"
-                                Text="Approval Status"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
-                            <asp:TextBox ID="txtApprovalStatus" runat="server"
-                                CssClass="form-control"
-                                ReadOnly="true">
-                            </asp:TextBox>
+                            <asp:Label ID="lblApprovalStatus" runat="server" Text="Approval Status" CssClass="form-label fw-semibold small"></asp:Label>
+                            <asp:TextBox ID="txtApprovalStatus" runat="server" CssClass="form-control" ReadOnly="true"></asp:TextBox>
                         </div>
 
                         <div class="col-md-6" id="divPaperFile" runat="server">
-                            <asp:Label ID="lblQuestionPaperFile" runat="server"
-                                Text="Question Paper File"
-                                CssClass="form-label fw-semibold small">
-                            </asp:Label>
-
+                            <asp:Label ID="lblQuestionPaperFile" runat="server" Text="Question Paper File" CssClass="form-label fw-semibold small"></asp:Label>
                             <asp:LinkButton ID="btnDownloadPaper" runat="server"
                                 CssClass="btn btn-sp-secondary d-block text-start"
                                 CausesValidation="false"
@@ -276,7 +223,7 @@
                             </asp:LinkButton>
                         </div>
 
-                        <!-- Quiz Questions Preview (Fkt Quiz hoy tyare j dekhashe) -->
+                        <!-- Quiz Questions Preview -->
                         <div class="col-12 mt-3" id="divQuizPreview" runat="server" visible="false">
                             <label class="form-label fw-semibold small text-primary">
                                 <i class="bi bi-list-check me-1"></i> Quiz Questions (Decrypted Preview for Admin Verification)
@@ -306,6 +253,13 @@
                         CssClass="btn btn-sp-secondary"
                         CausesValidation="false"
                         OnClick="btnCloseModal_Click" />
+
+                    <asp:Button ID="btnDeleteModal" runat="server"
+                        Text="Delete Paper"
+                        CssClass="btn btn-outline-danger"
+                        OnClientClick="return confirm('Are you sure you want to permanently delete this paper?');"
+                        CausesValidation="false"
+                        OnClick="btnDeleteModal_Click" />
 
                     <asp:Button ID="btnReject" runat="server"
                         Text="Reject Paper"

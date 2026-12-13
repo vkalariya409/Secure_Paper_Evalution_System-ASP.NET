@@ -43,7 +43,7 @@ namespace Secure_Paper_Evalution_System.Admin
 
         void filltext()
         {
-            int id = Convert.ToInt16(ViewState["id"]);
+            int id = Convert.ToInt32(ViewState["id"]);
             var ds = emp.selectbyid_paper(id);
             txtPaperName.Text = ds.Tables[0].Rows[0]["PaperName"].ToString();
             txtFacultyName.Text = ds.Tables[0].Rows[0]["FacultyName"].ToString();
@@ -118,7 +118,12 @@ namespace Secure_Paper_Evalution_System.Admin
 
         protected void gvPaperApproval_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            int id = Convert.ToInt16(e.CommandArgument);
+            int id;
+            if (e.CommandArgument == null || !int.TryParse(e.CommandArgument.ToString(), out id))
+            {
+                return;
+            }
+
             ViewState["id"] = id;
 
             if (e.CommandName == "ViewPaper")
@@ -138,12 +143,18 @@ namespace Secure_Paper_Evalution_System.Admin
                 emp.update_paper_status(id, "Rejected");
                 fillgrid();
             }
+            else if (e.CommandName == "DeletePaper")
+            {
+                startcon();
+                emp.delete_paper(id);
+                fillgrid();
+            }
         }
 
         protected void btnApprove_Click(object sender, EventArgs e)
         {
             startcon();
-            emp.update_paper_status(Convert.ToInt16(ViewState["id"]), "Approved");
+            emp.update_paper_status(Convert.ToInt32(ViewState["id"]), "Approved");
             paperModal.Attributes["class"] = "modal custom-modal-backdrop";
             fillgrid();
         }
@@ -151,7 +162,15 @@ namespace Secure_Paper_Evalution_System.Admin
         protected void btnReject_Click(object sender, EventArgs e)
         {
             startcon();
-            emp.update_paper_status(Convert.ToInt16(ViewState["id"]), "Rejected");
+            emp.update_paper_status(Convert.ToInt32(ViewState["id"]), "Rejected");
+            paperModal.Attributes["class"] = "modal custom-modal-backdrop";
+            fillgrid();
+        }
+
+        protected void btnDeleteModal_Click(object sender, EventArgs e)
+        {
+            startcon();
+            emp.delete_paper(Convert.ToInt32(ViewState["id"]));
             paperModal.Attributes["class"] = "modal custom-modal-backdrop";
             fillgrid();
         }

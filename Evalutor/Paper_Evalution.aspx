@@ -5,6 +5,52 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="head" runat="server">
+    <style>
+        .sp-eval-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+        @media (max-width: 992px) {
+            .sp-eval-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .sp-eval-pane {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .sp-eval-pane-header {
+            padding: 0.85rem 1.25rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sp-eval-pane-body {
+            padding: 1.25rem;
+            height: 540px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        .student-answer-box {
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #1e293b;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.25rem;
+            min-height: 430px;
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="PageTitle" runat="server">
@@ -15,16 +61,10 @@
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item">
-                <asp:HyperLink ID="lnkDashboard" runat="server"
-                    NavigateUrl="~/Evalutor/Dashboard.aspx">
-                    Dashboard
-                </asp:HyperLink>
+                <asp:HyperLink ID="lnkDashboard" runat="server" NavigateUrl="~/Evalutor/Dashboard.aspx">Dashboard</asp:HyperLink>
             </li>
             <li class="breadcrumb-item">
-                <asp:HyperLink ID="lnkAnswerSheets" runat="server"
-                    NavigateUrl="~/Evalutor/Answer_Sheets.aspx">
-                    Answer Sheets
-                </asp:HyperLink>
+                <asp:HyperLink ID="lnkAnswerSheets" runat="server" NavigateUrl="~/Evalutor/Answer_Sheets.aspx">Answer Sheets</asp:HyperLink>
             </li>
             <li class="breadcrumb-item active">Paper Evaluation</li>
         </ol>
@@ -35,311 +75,226 @@
     <asp:HyperLink ID="lnkBackToQueue" runat="server"
         NavigateUrl="~/Evalutor/Answer_Sheets.aspx"
         CssClass="btn btn-sm btn-sp-secondary">
-
         <i class="bi bi-arrow-left me-1"></i>
         Back to Queue
-
     </asp:HyperLink>
 </asp:Content>
 
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
-    <!-- Evaluation Information -->
-    <div class="card mb-3">
-
-        <div class="card-body">
-
-            <div class="row g-3">
-
-                <div class="col-md-3">
-                    <label class="form-label fw-bold">Script ID</label>
-                    <asp:Label ID="lblScriptID" runat="server"
-                        CssClass="d-block badge-sp primary">
-                    </asp:Label>
-                </div>
-
-                <div class="col-md-3">
-                    <label class="form-label fw-bold">Student</label>
-                    <asp:Label ID="lblStudentInfo" runat="server"
-                        CssClass="d-block text-muted">
-                    </asp:Label>
-                </div>
-
-                <div class="col-md-3">
-                    <label class="form-label fw-bold">Subject</label>
-                    <asp:Label ID="lblSubjectInfo" runat="server"
-                        CssClass="d-block text-muted">
-                    </asp:Label>
-                </div>
-
-                <div class="col-md-3">
-                    <label class="form-label fw-bold">Exam</label>
-                    <asp:Label ID="lblExamInfo" runat="server"
-                        CssClass="d-block text-muted">
-                    </asp:Label>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Split Screen Evaluation Workspace -->
-    <div class="sp-eval-container mb-3">
-
-        <!-- Left Side: Question Paper and Answer Key -->
-        <div class="sp-eval-pane">
-
-            <div class="sp-eval-pane-header bg-primary text-white">
-
-                <span>
-                    <i class="bi bi-file-earmark-text-fill me-2"></i>
-                    Question Paper &amp; Answer Key
-                </span>
-
-                <span class="badge bg-light text-primary">
-                    Total:
-                    <asp:Label ID="lblMaximumMarks" runat="server"></asp:Label>
-                    Marks
-                </span>
-
-            </div>
-
-            <div class="sp-eval-pane-body">
-
-                <asp:DataList ID="dlQuestionPaper" runat="server"
-                    CssClass="w-100">
-
-                    <ItemTemplate>
-
-                        <div class="p-3 bg-light rounded-3 border mb-3">
-
-                            <h6 class="fw-bold text-primary">
-                                <%# Eval("QuestionTitle") %>
-                            </h6>
-
-                            <p class="small text-muted mb-0">
-                                <%# Eval("ExpectedAnswer") %>
-                            </p>
-
-                            <span class="small text-muted">
-                                Maximum Marks:
-                                <%# Eval("MaximumMarks") %>
-                            </span>
-
+    <!-- STEP 1: OTP Security Gate -->
+    <asp:Panel ID="pnlOtpVerification" runat="server" Visible="true">
+        <div class="row justify-content-center my-5">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-primary text-white text-center py-4">
+                        <i class="bi bi-shield-lock-fill fs-1 d-block mb-2"></i>
+                        <h5 class="mb-1 fw-bold">Evaluator Security Verification</h5>
+                        <p class="small mb-0 opacity-75">AES-256 Encrypted Answer Sheet Protection</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="alert alert-info small mb-3">
+                            <i class="bi bi-envelope-check me-1"></i>
+                            <asp:Label ID="lblOtpMessage" runat="server" Text="Enter the 6-digit OTP to unlock paper."></asp:Label>
                         </div>
-
-                    </ItemTemplate>
-
-                </asp:DataList>
-
-                <asp:Label ID="lblNoQuestions" runat="server"
-                    CssClass="text-muted text-center d-block"
-                    Text="No question paper available."
-                    Visible="false">
-                </asp:Label>
-
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Enter 6-Digit OTP</label>
+                            <asp:TextBox ID="txtOtpInput" runat="server"
+                                CssClass="form-control form-control-lg text-center fw-bold"
+                                MaxLength="6"
+                                placeholder="------">
+                            </asp:TextBox>
+                        </div>
+                        <asp:Label ID="lblOtpError" runat="server"
+                            CssClass="text-danger small fw-semibold d-block mb-3"
+                            Visible="false">
+                        </asp:Label>
+                        <div class="d-grid gap-2">
+                            <asp:Button ID="btnVerifyOtp" runat="server"
+                                Text="Verify OTP & Unlock Paper"
+                                CssClass="btn btn-sp-primary fw-bold py-2"
+                                CausesValidation="false"
+                                OnClick="btnVerifyOtp_Click" />
+                            <asp:Button ID="btnResendOtp" runat="server"
+                                Text="Resend OTP"
+                                CssClass="btn btn-outline-secondary btn-sm"
+                                CausesValidation="false"
+                                OnClick="btnResendOtp_Click" />
+                        </div>
+                    </div>
+                </div>
             </div>
+        </div>
+    </asp:Panel>
 
+    <!-- STEP 2: Evaluation Workspace -->
+    <asp:Panel ID="pnlEvaluationWorkspace" runat="server" Visible="false">
+
+        <!-- Student & Exam Info Bar -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small text-muted mb-1">Script ID</label>
+                        <div>
+                            <asp:Label ID="lblScriptID" runat="server" CssClass="badge-sp primary"></asp:Label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small text-muted mb-1">Student Name</label>
+                        <asp:Label ID="lblStudentInfo" runat="server" CssClass="d-block fw-semibold text-dark"></asp:Label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small text-muted mb-1">Subject</label>
+                        <asp:Label ID="lblSubjectInfo" runat="server" CssClass="d-block fw-semibold text-dark"></asp:Label>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold small text-muted mb-1">Exam Paper</label>
+                        <asp:Label ID="lblExamInfo" runat="server" CssClass="d-block fw-semibold text-dark"></asp:Label>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Right Side: Student Answer Sheet PDF -->
-        <div class="sp-eval-pane">
+        <!-- Split Screen: Left = Decrypted Question Paper PDF | Right = Student Submitted Answer Sheet -->
+        <div class="sp-eval-container mb-3">
 
-            <div class="sp-eval-pane-header text-white"
-                style="background-color: var(--sp-secondary);">
-
-                <span>
-                    <i class="bi bi-file-earmark-pdf-fill me-2"></i>
-                    Student Answer Sheet PDF Preview
-                </span>
-
-                <asp:Label ID="lblPdfName" runat="server"
-                    CssClass="badge bg-light text-dark">
-                </asp:Label>
-
-            </div>
-
-            <div class="sp-eval-pane-body bg-light">
-
-                <div class="p-3 bg-white rounded-3 mb-3 border">
-
-                    <h6 class="fw-bold mb-1">
-                        STUDENT ANSWER SHEET PDF VIEWER
-                    </h6>
-
-                    <asp:Label ID="lblPdfDetails" runat="server"
-                        CssClass="small text-muted">
-                    </asp:Label>
-
+            <!-- Left Pane: Faculty Question Paper PDF -->
+            <div class="sp-eval-pane">
+                <div class="sp-eval-pane-header bg-primary text-white">
+                    <span>
+                        <i class="bi bi-file-earmark-pdf-fill me-2"></i>
+                        Decrypted Question Paper (PDF)
+                    </span>
+                    <asp:Label ID="lblPdfName" runat="server" CssClass="badge bg-light text-primary"></asp:Label>
                 </div>
 
-                <div class="bg-white rounded-3 border p-2">
-
-                    <iframe id="ifrAnswerSheet" runat="server"
-                        class="w-100"
-                        style="height: 450px; border: none;">
-                    </iframe>
+                <div class="sp-eval-pane-body bg-light p-2">
+                    <iframe id="ifrQuestionPaper" runat="server"
+                        class="w-100 h-100 bg-white rounded-3 border"
+                        style="border: none;"></iframe>
 
                     <asp:Label ID="lblNoPdf" runat="server"
-                        CssClass="text-muted text-center d-block p-3"
-                        Text="No answer sheet PDF available."
+                        CssClass="text-muted text-center d-block p-5"
+                        Text="Question Paper PDF not found."
                         Visible="false">
                     </asp:Label>
+                </div>
+            </div>
 
+            <!-- Right Pane: Student Submitted Theory Answer -->
+            <div class="sp-eval-pane">
+                <div class="sp-eval-pane-header bg-dark text-white">
+                    <span>
+                        <i class="bi bi-pencil-square me-2 text-info"></i>
+                        Student Submitted Answer Sheet
+                    </span>
+                    <span class="badge bg-success">
+                        <i class="bi bi-check-circle me-1"></i>Submitted
+                    </span>
                 </div>
 
+                <div class="sp-eval-pane-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold text-muted">
+                            Enrollment No: <asp:Label ID="lblEnrollmentNo" runat="server" CssClass="text-dark"></asp:Label>
+                        </span>
+                        <span class="small text-muted">
+                            Submitted Date: <asp:Label ID="lblSubmittedDate" runat="server" CssClass="text-dark"></asp:Label>
+                        </span>
+                    </div>
+
+                    <div class="student-answer-box">
+                        <asp:Label ID="lblStudentSubmittedAnswer" runat="server"></asp:Label>
+                    </div>
+                </div>
             </div>
 
         </div>
 
-    </div>
+        <!-- Bottom Card: Marks Entry & Finalization -->
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-calculator-fill text-primary me-2"></i>
+                Marks Entry &amp; Grading
+            </h5>
 
-    <!-- Marks Entry and Feedback -->
-    <div class="card p-4">
-
-        <h5 class="fw-bold mb-3">
-            <i class="bi bi-calculator-fill text-primary me-2"></i>
-            Paper Evaluation Marks Entry &amp; Feedback
-        </h5>
-
-        <!-- Question-wise Marks -->
-        <div class="row g-3">
-
-            <div class="col-12">
-
-                <asp:DataList ID="dlQuestionMarks" runat="server"
-                    RepeatLayout="Flow"
-                    CssClass="w-100">
-
-                    <ItemTemplate>
-
-                        <div class="row g-3 mb-3 align-items-end">
-
-                            <div class="col-md-5">
-
-                                <label class="form-label fw-bold">
-                                    <%# Eval("QuestionTitle") %>
-                                </label>
-
-                            </div>
-
-                            <div class="col-md-3">
-
-                                <label class="form-label small">
-                                    Maximum Marks
-                                </label>
-
-                                <asp:Label ID="lblQuestionMaximumMarks"
-                                    runat="server"
-                                    Text='<%# Eval("MaximumMarks") %>'
-                                    CssClass="form-control">
-                                </asp:Label>
-
-                            </div>
-
-                            <div class="col-md-4">
-
-                                <label class="form-label small">
-                                    Marks Awarded
-                                </label>
-
-                                <asp:TextBox ID="txtMarksAwarded"
-                                    runat="server"
-                                    Text='<%# Eval("MarksAwarded") %>'
-                                    TextMode="Number"
-                                    CssClass="form-control"
-                                    min="0"
-                                    step="0.5">
-                                </asp:TextBox>
-
-                            </div>
-
-                        </div>
-
-                    </ItemTemplate>
-
-                </asp:DataList>
-
-            </div>
-
-            <!-- Final Marks Summary -->
-            <div class="col-12">
-
-                <div class="p-3 rounded-3 border bg-light">
-
-                    <div class="row g-3">
-
-                        <div class="col-md-3">
-                            <span class="fs-6">Total Marks</span>
-                            <h5 class="fw-bold text-primary">
-                                <asp:Label ID="lblTotalMarks" runat="server" Text="0"></asp:Label>
-                                /
-                                <asp:Label ID="lblTotalMaximumMarks" runat="server" Text="100"></asp:Label>
-                            </h5>
-                        </div>
-
-                        <div class="col-md-3">
-                            <span class="fs-6">Percentage</span>
-                            <h5 class="fw-bold text-primary">
-                                <asp:Label ID="lblPercentage" runat="server" Text="0%"></asp:Label>
-                            </h5>
-                        </div>
-
-                        <div class="col-md-3">
-                            <span class="fs-6">Calculated Grade</span>
-                            <h5 class="fw-bold text-primary">
-                                <asp:Label ID="lblGrade" runat="server" Text="-"></asp:Label>
-                            </h5>
-                        </div>
-
-                        <div class="col-md-3">
-                            <span class="fs-6">Result Status</span>
-                            <h5>
-                                <asp:Label ID="lblResultStatus" runat="server" Text="Pending"></asp:Label>
-                            </h5>
-                        </div>
-
-                    </div>
-
+            <div class="row g-3 align-items-end mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small">Maximum Marks</label>
+                    <asp:TextBox ID="txtMaxMarks" runat="server"
+                        CssClass="form-control bg-light fw-bold"
+                        ReadOnly="true"
+                        Text="100">
+                    </asp:TextBox>
                 </div>
 
+                <div class="col-md-4">
+                    <label class="form-label fw-bold small text-primary">Obtained Marks (Enter Score)</label>
+                    <asp:TextBox ID="txtObtainedMarks" runat="server"
+                        TextMode="Number"
+                        CssClass="form-control border-primary fw-bold"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        placeholder="Enter marks e.g. 78">
+                    </asp:TextBox>
+                </div>
+
+                <div class="col-md-4">
+                    <asp:Button ID="btnCalculate" runat="server"
+                        Text="Calculate Grade & Preview"
+                        CssClass="btn btn-outline-primary w-100"
+                        CausesValidation="false"
+                        OnClick="btnCalculate_Click" />
+                </div>
             </div>
 
-            <!-- Evaluator Feedback -->
-            <div class="col-12">
-
-                <label class="form-label fw-semibold">
-                    Evaluator Feedback
-                </label>
-
-                <asp:TextBox ID="txtEvaluatorFeedback" runat="server"
-                    TextMode="MultiLine"
-                    Rows="3"
-                    CssClass="form-control"
-                    placeholder="Write remarks for student marksheet...">
-                </asp:TextBox>
-
+            <!-- Result Summary Strip -->
+            <div class="p-3 rounded-3 border bg-light mb-3">
+                <div class="row g-3 text-center text-md-start">
+                    <div class="col-md-3">
+                        <span class="small text-muted d-block">Total Score</span>
+                        <h5 class="fw-bold text-primary mb-0">
+                            <asp:Label ID="lblTotalMarks" runat="server" Text="0"></asp:Label> /
+                            <asp:Label ID="lblTotalMaximumMarks" runat="server" Text="100"></asp:Label>
+                        </h5>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="small text-muted d-block">Percentage</span>
+                        <h5 class="fw-bold text-primary mb-0">
+                            <asp:Label ID="lblPercentage" runat="server" Text="0%"></asp:Label>
+                        </h5>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="small text-muted d-block">Calculated Grade</span>
+                        <h5 class="fw-bold text-primary mb-0">
+                            <asp:Label ID="lblGrade" runat="server" Text="-"></asp:Label>
+                        </h5>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="small text-muted d-block">Result Status</span>
+                        <h5 class="fw-bold mb-0">
+                            <asp:Label ID="lblResultStatus" runat="server" Text="Pending"></asp:Label>
+                        </h5>
+                    </div>
+                </div>
             </div>
 
             <!-- Action Buttons -->
-            <div class="col-12 d-flex flex-wrap justify-content-end gap-2 mt-3">
-
+            <div class="d-flex flex-wrap justify-content-end gap-2">
                 <asp:Button ID="btnSaveEvaluation" runat="server"
-                    Text="Save Evaluation"
+                    Text="Save Marks"
                     CssClass="btn btn-sp-secondary px-4"
                     OnClick="btnSaveEvaluation_Click" />
 
                 <asp:Button ID="btnFinalizeEvaluation" runat="server"
-                    Text="Finalize Evaluation"
+                    Text="Finalize & Publish Result"
                     CssClass="btn btn-sp-primary px-4"
                     OnClick="btnFinalizeEvaluation_Click" />
-
             </div>
-
         </div>
 
-    </div>
+    </asp:Panel>
 
 </asp:Content>

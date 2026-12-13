@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -18,11 +19,21 @@ namespace Secure_Paper_Evalution_System.Faculty
             con = emp.getcon();
         }
 
+        void loadDepartments()
+        {
+            startcon();
+            ddlDeptFilter.DataSource = emp.select_department();
+            ddlDeptFilter.DataTextField = "DepartmentName";
+            ddlDeptFilter.DataValueField = "DepartmentName";
+            ddlDeptFilter.DataBind();
+            ddlDeptFilter.Items.Insert(0, new ListItem("All Departments", ""));
+        }
+
         void loadCounts()
         {
             startcon();
 
-            // 1. Total Assigned / Active Subjects
+            // 1. Total Active Subjects
             da = new SqlDataAdapter("select count(*) from Subject_tbl where Status='Active'", con);
             ds = new DataSet();
             da.Fill(ds);
@@ -34,13 +45,13 @@ namespace Secure_Paper_Evalution_System.Faculty
             da.Fill(ds);
             lblTotalStudents.Text = ds.Tables[0].Rows[0][0].ToString();
 
-            // 3. Total Exams (Approved Papers / Exams)
-            da = new SqlDataAdapter("select count(*) from QuestionPaper_tbl where ApprovalStatus='Approved'", con);
+            // 3. Total Scheduled Exams (Admin Timetable mathi)
+            da = new SqlDataAdapter("select count(*) from Exam_tbl", con);
             ds = new DataSet();
             da.Fill(ds);
             lblTotalExams.Text = ds.Tables[0].Rows[0][0].ToString();
 
-            // 4. Uploaded Papers (Login thayela Faculty na papers, athva total)
+            // 4. Uploaded Papers
             if (Session["FullName"] != null)
             {
                 da = new SqlDataAdapter("select count(*) from QuestionPaper_tbl where FacultyName='" + Session["FullName"].ToString() + "'", con);
@@ -54,12 +65,39 @@ namespace Secure_Paper_Evalution_System.Faculty
             lblUploadedPapers.Text = ds.Tables[0].Rows[0][0].ToString();
         }
 
+        void loadTimetable()
+        {
+            startcon();
+            string query = "select * from Exam_tbl";
+
+            if (ddlDeptFilter.SelectedValue != "")
+            {
+                query += " where ExamName like '" + ddlDeptFilter.SelectedValue + "%'";
+            }
+
+            query += " order by StartDate asc";
+
+            da = new SqlDataAdapter(query, con);
+            ds = new DataSet();
+            da.Fill(ds);
+
+            gvExamTimetable.DataSource = ds;
+            gvExamTimetable.DataBind();
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                loadDepartments();
                 loadCounts();
+                loadTimetable();
             }
+        }
+
+        protected void ddlDeptFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            loadTimetable();
         }
     }
 }

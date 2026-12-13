@@ -44,7 +44,7 @@
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
     <!-- Faculty Dashboard Statistics -->
-    <div class="row g-3">
+    <div class="row g-3 mb-4">
 
         <!-- Total Assigned Subjects -->
         <div class="col-sm-6 col-xl-3">
@@ -86,7 +86,7 @@
                     <h3>
                         <asp:Label ID="lblTotalExams" runat="server"></asp:Label>
                     </h3>
-                    <p>Total Exams</p>
+                    <p>Scheduled Exams</p>
                 </div>
             </div>
         </div>
@@ -106,6 +106,61 @@
             </div>
         </div>
 
+    </div>
+
+    <!-- Admin Declared Exam Timetable -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span>
+                <i class="bi bi-calendar3 text-primary me-2"></i>
+                Official Exam Timetable (Scheduled by Admin)
+            </span>
+
+            <asp:DropDownList ID="ddlDeptFilter" runat="server"
+                CssClass="form-select form-select-sm"
+                Style="max-width: 220px;"
+                AutoPostBack="true"
+                OnSelectedIndexChanged="ddlDeptFilter_SelectedIndexChanged">
+            </asp:DropDownList>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <asp:GridView ID="gvExamTimetable"
+                    runat="server"
+                    AutoGenerateColumns="False"
+                    CssClass="table table-hover align-middle mb-0"
+                    GridLines="None"
+                    EmptyDataText="No exam timetable has been scheduled by Admin yet."
+                    ShowHeaderWhenEmpty="True">
+
+                    <Columns>
+                        <asp:BoundField DataField="ExamName" HeaderText="Dept &amp; Sem" />
+                        <asp:BoundField DataField="Subject" HeaderText="Subject" />
+
+                        <asp:TemplateField HeaderText="Exam Mode">
+                            <ItemTemplate>
+                                <span class="badge-sp primary"><%# Eval("ExamType") %></span>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:BoundField DataField="StartDate" HeaderText="Exam Date" DataFormatString="{0:dd-MM-yyyy}" />
+                        <asp:BoundField DataField="StartTime" HeaderText="Time Slot" />
+
+                        <asp:TemplateField HeaderText="Duration">
+                            <ItemTemplate><%# Eval("Duration") %> mins</ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Status">
+                            <ItemTemplate>
+                                <span class="badge-sp success"><%# Eval("Status") %></span>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                    </Columns>
+
+                </asp:GridView>
+            </div>
+        </div>
     </div>
 
 </asp:Content>

@@ -164,17 +164,15 @@ namespace Secure_Paper_Evalution_System.Student
         {
             startcon();
             int paperId = Convert.ToInt32(ViewState["PaperID"]);
-            int studentId = Session["UserID"] != null ? Convert.ToInt32(Session["UserID"]) : 0;
             string studentName = Session["FullName"] != null ? Session["FullName"].ToString() : "Student";
+            string enrollmentNo = Session["EnrollmentNo"] != null ? Session["EnrollmentNo"].ToString() : "";
             string submittedDate = DateTime.Now.ToString("yyyy-MM-dd");
+            string ansText = txtTheoryAnswer.Text.Trim().Replace("'", "''");
 
-            cmd = new SqlCommand("insert into QuizResult_tbl (PaperID, StudentID, StudentName, TotalQuestions, CorrectAnswers, TotalMarks, ObtainedMarks, SubmittedDate) values (" + paperId + ", " + studentId + ", '" + studentName + "', 1, 0, 100, 0, '" + submittedDate + "')", con);
+            cmd = new SqlCommand("insert into QuizResult_tbl (PaperID, StudentName, EnrollmentNo, TotalQuestions, CorrectAnswers, TotalMarks, ObtainedMarks, SubmittedDate, TheoryAnswer) values (" + paperId + ", '" + studentName + "', '" + enrollmentNo + "', 1, 0, 100, 0, '" + submittedDate + "', '" + ansText + "')", con);
             cmd.ExecuteNonQuery();
 
-            hfEndTime.Value = "";
-            pnlExamArea.Visible = false;
-            btnTopSubmit.Visible = false;
-            pnlResultCard.Visible = true;
+            Response.Write("<script>alert('Exam Submitted Successfully!');window.location='Exam_History.aspx';</script>");
         }
     }
 }
