@@ -33,10 +33,9 @@
     <!-- Assigned Subjects -->
     <div class="row g-4">
 
-        <asp:DataList ID="dlSubjects" runat="server"
-            RepeatLayout="Flow"
-            CssClass="w-100">
-
+       <asp:DataList ID="dlSubjects" runat="server"
+    RepeatLayout="Flow"
+    CssClass="row g-4 w-100">
             <ItemTemplate>
 
                 <div class="col-md-6 col-lg-4 mb-4">

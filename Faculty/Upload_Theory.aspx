@@ -9,7 +9,7 @@
 
 <asp:Content ID="Content3" ContentPlaceHolderID="PageTitle" runat="server">
     Upload Theory Paper
-    <span class="text-muted small ms-2">/ AES-GCM Encryption Demo</span>
+    <span class="text-muted small ms-2">/ AES-256 Time-Lock Encryption</span>
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="BreadcrumbContent" runat="server">
@@ -22,6 +22,9 @@
 </asp:Content>
 
 <asp:Content ID="Content5" ContentPlaceHolderID="PageActions" runat="server">
+    <span class="badge bg-success-subtle text-success border border-success px-3 py-2">
+        <i class="bi bi-shield-lock-fill me-1"></i> AES-256 PDF File Encryption Active
+    </span>
 </asp:Content>
 
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -35,7 +38,7 @@
 
                 <div class="card-header">
                     <i class="bi bi-file-earmark-lock text-primary me-2"></i>
-                    Theory Paper Details &amp; Encryption
+                    Theory Paper Details &amp; Auto-Decrypt Schedule
                 </div>
 
                 <div class="card-body">
@@ -54,31 +57,38 @@
                             <label class="form-label fw-semibold">Subject</label>
                             <asp:DropDownList ID="ddlSubject" runat="server"
                                 CssClass="form-select">
-                                <asp:ListItem Value="">-- Select Subject --</asp:ListItem>
                             </asp:DropDownList>
                         </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Exam Date</label>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Exam Date (Unlock Date)</label>
                             <asp:TextBox ID="txtExamDate" runat="server"
                                 CssClass="form-control"
                                 TextMode="Date">
                             </asp:TextBox>
                         </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Duration (Minutes)</label>
-                            <asp:TextBox ID="txtDuration" runat="server"
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Start Time (Auto Decrypt)</label>
+                            <asp:TextBox ID="txtStartTime" runat="server"
                                 CssClass="form-control"
-                                TextMode="Number"
-                                Text="90">
+                                TextMode="Time">
+                            </asp:TextBox>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">End Time (Auto Lock)</label>
+                            <asp:TextBox ID="txtEndTime" runat="server"
+                                CssClass="form-control"
+                                TextMode="Time">
                             </asp:TextBox>
                         </div>
 
                         <div class="col-12">
                             <label class="form-label fw-semibold">Question Paper PDF</label>
                             <asp:FileUpload ID="fileTheoryPDF" runat="server"
-                                CssClass="form-control" />
+                                CssClass="form-control"
+                                accept=".pdf" />
 
                             <div class="form-text">
                                 Select a PDF file for the theory question paper.
@@ -87,19 +97,19 @@
 
                     </div>
 
-                    <!-- Encryption Demonstration Status -->
+                    <!-- Encryption Status Box -->
                     <div class="mt-4 p-3 rounded-3 border bg-light">
 
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
 
                             <span class="fw-bold text-dark">
                                 <i class="bi bi-shield-lock-fill text-primary me-1"></i>
-                                Encryption Demonstration Status
+                                Encryption Status
                             </span>
 
                             <asp:Label ID="lblEncryptionStatus" runat="server"
                                 CssClass="badge-sp warning"
-                                Text="Waiting for File">
+                                Text="Ready to Encrypt on Submit">
                             </asp:Label>
 
                         </div>
@@ -107,7 +117,7 @@
                         <div class="small text-muted">
 
                             <div class="mb-2">
-                                <strong>Selected File:</strong>
+                                <strong>Selected Original File:</strong>
                                 <asp:Label ID="lblOriginalFileName" runat="server" Text="-">
                                 </asp:Label>
                             </div>
@@ -120,9 +130,10 @@
 
                             <div class="mb-2">
                                 <strong>Encrypted Output:</strong>
-                                <asp:Label ID="lblEncryptedOutput" runat="server" Text="-">
-                                </asp:Label>
-                                <span>(Binary .spenc container, not a readable PDF)</span>
+                                <code>
+                                    <asp:Label ID="lblEncryptedOutput" runat="server" Text="-"></asp:Label>
+                                </code>
+                                <span>(Binary .enc container, unreadable without exam-time key)</span>
                             </div>
 
                             <div>
@@ -132,24 +143,15 @@
 
                         </div>
 
-                        <div class="mt-3">
-                            <asp:HyperLink ID="lnkDownloadEncrypted" runat="server"
-                                CssClass="btn btn-sm btn-sp-outline"
-                                Visible="false">
-                                <i class="bi bi-download"></i>
-                                Download Encrypted Demo (.spenc)
-                            </asp:HyperLink>
-                        </div>
-
                     </div>
 
                     <!-- Submit Button -->
                     <div class="mt-4 d-flex justify-content-end">
 
                         <asp:Button ID="btnSubmitTheory" runat="server"
-                            Text="Submit for Admin Approval"
+                            Text="Encrypt & Submit for Admin Approval"
                             CssClass="btn btn-sp-primary px-4"
-                            Enabled="false" />
+                            OnClick="btnSubmitTheory_Click" />
 
                     </div>
 
@@ -172,17 +174,16 @@
                 <div class="card-body small text-muted">
 
                     <p class="mb-2">
-                        When you select a PDF, the browser generates an ephemeral
-                        256-bit AES-GCM key and random 12-byte IV to produce an
-                        encrypted .spenc demo file.
+                        When you submit a Theory PDF, the server encrypts the file
+                        using <strong>AES-256</strong> into a protected <code>.enc</code>
+                        container and immediately deletes the unencrypted PDF.
                     </p>
 
                     <p class="mb-0">
-                        <strong>Frontend Limitation:</strong>
-                        This is a frontend-only demonstration. No production
-                        secret key is stored or hardcoded here. Real key
-                        management, storage, and protected delivery require
-                        a trusted backend.
+                        <strong>Time-Lock Protection:</strong>
+                        The encrypted paper remains locked in storage and can only
+                        be decrypted by Admin for verification or automatically
+                        for Students during the scheduled <strong>Exam Date &amp; Time</strong>.
                     </p>
 
                 </div>
@@ -192,5 +193,18 @@
         </div>
 
     </div>
+
+    <script type="text/javascript">
+        var fileInput = document.getElementById('<%= fileTheoryPDF.ClientID %>');
+        if (fileInput) {
+            fileInput.addEventListener('change', function () {
+                if (this.files && this.files.length > 0) {
+                    var fname = this.files[0].name;
+                    document.getElementById('<%= lblOriginalFileName.ClientID %>').innerText = fname;
+                    document.getElementById('<%= lblEncryptedOutput.ClientID %>').innerText = "ENC_" + fname.replace(".pdf", "") + ".enc";
+                }
+            });
+        }
+    </script>
 
 </asp:Content>

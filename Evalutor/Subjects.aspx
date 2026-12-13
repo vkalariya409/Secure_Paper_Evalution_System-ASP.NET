@@ -39,7 +39,7 @@
 
             <ItemTemplate>
 
-                <div class="col-md-6 col-lg-4 mb-4">
+                <div class="col-md-6 col-lg-4 mb-4 d-inline-block align-top">
 
                     <div class="card h-100">
 
@@ -71,7 +71,7 @@
                             </div>
 
                             <asp:HyperLink ID="lnkAnswerSheets" runat="server"
-                                NavigateUrl="~/Evalutor/Answer_Sheets.aspx"
+                                NavigateUrl='<%# "~/Evalutor/Answer_Sheets.aspx?Subject=" + Server.UrlEncode(Eval("SubjectName").ToString()) %>'
                                 CssClass="btn btn-sm btn-sp-primary w-100">
 
                                 View Answer Sheets
@@ -92,7 +92,8 @@
 
     <asp:Label ID="lblNoSubjects" runat="server"
         Text="No assigned subjects found."
-        CssClass="text-muted text-center d-block mt-3">
+        CssClass="text-muted text-center d-block mt-3"
+        Visible="false">
     </asp:Label>
 
 </asp:Content>

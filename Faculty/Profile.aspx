@@ -131,7 +131,8 @@
 
                         <asp:Button ID="btnUpdateProfile" runat="server"
                             Text="Update Profile"
-                            CssClass="btn btn-sp-primary" />
+                            CssClass="btn btn-sp-primary"
+                            OnClick="btnUpdateProfile_Click" />
 
                     </div>
 

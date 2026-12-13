@@ -24,24 +24,6 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.Button btnAddSubject;
 
         /// <summary>
-        /// txtSubjectSearch control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSubjectSearch;
-
-        /// <summary>
-        /// ddlDepartmentFilter control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlDepartmentFilter;
-
-        /// <summary>
         /// gvSubjects control.
         /// </summary>
         /// <remarks>
@@ -51,13 +33,31 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.GridView gvSubjects;
 
         /// <summary>
-        /// hfSubjectID control.
+        /// subjectModal control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfSubjectID;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl subjectModal;
+
+        /// <summary>
+        /// lblFormTitle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblFormTitle;
+
+        /// <summary>
+        /// btnCloseModal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnCloseModal;
 
         /// <summary>
         /// lblSubjectCode control.
@@ -186,6 +186,15 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.DropDownList ddlSubjectFaculty;
 
         /// <summary>
+        /// rfvSubjectFaculty control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvSubjectFaculty;
+
+        /// <summary>
         /// lblSubjectStatus control.
         /// </summary>
         /// <remarks>
@@ -204,15 +213,6 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.DropDownList ddlSubjectStatus;
 
         /// <summary>
-        /// btnSaveSubject control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSaveSubject;
-
-        /// <summary>
         /// btnCancelSubject control.
         /// </summary>
         /// <remarks>
@@ -220,5 +220,14 @@ namespace Secure_Paper_Evalution_System.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancelSubject;
+
+        /// <summary>
+        /// btnSaveSubject control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSaveSubject;
     }
 }

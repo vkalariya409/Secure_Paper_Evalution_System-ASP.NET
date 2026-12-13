@@ -64,19 +64,19 @@
                                 <div class="d-flex flex-wrap gap-2">
 
                                     <asp:HyperLink ID="lnkQuiz" runat="server"
-                                        NavigateUrl="Quiz.aspx"
+                                        NavigateUrl='<%# "Quiz.aspx?Subject=" + Server.UrlEncode(Eval("SubjectName").ToString()) %>'
                                         CssClass="btn btn-sm btn-sp-primary">
                                         <i class="bi bi-laptop"></i> Quiz
                                     </asp:HyperLink>
 
                                     <asp:HyperLink ID="lnkTheory" runat="server"
-                                        NavigateUrl="Theory_Exam.aspx"
+                                        NavigateUrl='<%# "Theory_Exam.aspx?Subject=" + Server.UrlEncode(Eval("SubjectName").ToString()) %>'
                                         CssClass="btn btn-sm btn-sp-secondary">
                                         <i class="bi bi-file-earmark-text"></i> Theory
                                     </asp:HyperLink>
 
                                     <asp:HyperLink ID="lnkPractical" runat="server"
-                                        NavigateUrl="Practical.aspx"
+                                        NavigateUrl='<%# "Practical.aspx?Subject=" + Server.UrlEncode(Eval("SubjectName").ToString()) %>'
                                         CssClass="btn btn-sm btn-sp-secondary">
                                         <i class="bi bi-code-square"></i> Practical
                                     </asp:HyperLink>
@@ -99,7 +99,7 @@
 
             <div class="card-header">
                 <i class="bi bi-folder2-open text-primary me-2"></i>
-                Study Materials & Practical Files
+                Study Materials &amp; Practical Files
             </div>
 
             <div class="card-body">

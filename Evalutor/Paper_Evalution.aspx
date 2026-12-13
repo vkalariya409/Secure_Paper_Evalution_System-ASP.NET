@@ -95,7 +95,7 @@
 
                 <span>
                     <i class="bi bi-file-earmark-text-fill me-2"></i>
-                    Question Paper & Answer Key
+                    Question Paper &amp; Answer Key
                 </span>
 
                 <span class="badge bg-light text-primary">
@@ -136,7 +136,8 @@
 
                 <asp:Label ID="lblNoQuestions" runat="server"
                     CssClass="text-muted text-center d-block"
-                    Text="No question paper available.">
+                    Text="No question paper available."
+                    Visible="false">
                 </asp:Label>
 
             </div>
@@ -183,7 +184,8 @@
 
                     <asp:Label ID="lblNoPdf" runat="server"
                         CssClass="text-muted text-center d-block p-3"
-                        Text="No answer sheet PDF available.">
+                        Text="No answer sheet PDF available."
+                        Visible="false">
                     </asp:Label>
 
                 </div>
@@ -199,7 +201,7 @@
 
         <h5 class="fw-bold mb-3">
             <i class="bi bi-calculator-fill text-primary me-2"></i>
-            Paper Evaluation Marks Entry & Feedback
+            Paper Evaluation Marks Entry &amp; Feedback
         </h5>
 
         <!-- Question-wise Marks -->
@@ -272,30 +274,30 @@
                         <div class="col-md-3">
                             <span class="fs-6">Total Marks</span>
                             <h5 class="fw-bold text-primary">
-                                <asp:Label ID="lblTotalMarks" runat="server"></asp:Label>
+                                <asp:Label ID="lblTotalMarks" runat="server" Text="0"></asp:Label>
                                 /
-                                <asp:Label ID="lblTotalMaximumMarks" runat="server"></asp:Label>
+                                <asp:Label ID="lblTotalMaximumMarks" runat="server" Text="100"></asp:Label>
                             </h5>
                         </div>
 
                         <div class="col-md-3">
                             <span class="fs-6">Percentage</span>
                             <h5 class="fw-bold text-primary">
-                                <asp:Label ID="lblPercentage" runat="server"></asp:Label>
+                                <asp:Label ID="lblPercentage" runat="server" Text="0%"></asp:Label>
                             </h5>
                         </div>
 
                         <div class="col-md-3">
                             <span class="fs-6">Calculated Grade</span>
                             <h5 class="fw-bold text-primary">
-                                <asp:Label ID="lblGrade" runat="server"></asp:Label>
+                                <asp:Label ID="lblGrade" runat="server" Text="-"></asp:Label>
                             </h5>
                         </div>
 
                         <div class="col-md-3">
                             <span class="fs-6">Result Status</span>
                             <h5>
-                                <asp:Label ID="lblResultStatus" runat="server"></asp:Label>
+                                <asp:Label ID="lblResultStatus" runat="server" Text="Pending"></asp:Label>
                             </h5>
                         </div>
 
@@ -326,11 +328,13 @@
 
                 <asp:Button ID="btnSaveEvaluation" runat="server"
                     Text="Save Evaluation"
-                    CssClass="btn btn-sp-secondary px-4" />
+                    CssClass="btn btn-sp-secondary px-4"
+                    OnClick="btnSaveEvaluation_Click" />
 
                 <asp:Button ID="btnFinalizeEvaluation" runat="server"
                     Text="Finalize Evaluation"
-                    CssClass="btn btn-sp-primary px-4" />
+                    CssClass="btn btn-sp-primary px-4"
+                    OnClick="btnFinalizeEvaluation_Click" />
 
             </div>
 

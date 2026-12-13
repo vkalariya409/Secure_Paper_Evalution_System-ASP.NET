@@ -15,6 +15,15 @@ namespace Secure_Paper_Evalution_System.Student
     {
 
         /// <summary>
+        /// pnlStartScreen control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlStartScreen;
+
+        /// <summary>
         /// lblExamName control.
         /// </summary>
         /// <remarks>
@@ -51,6 +60,15 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.Label lblDuration;
 
         /// <summary>
+        /// lblScheduleMsg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblScheduleMsg;
+
+        /// <summary>
         /// btnStartPractical control.
         /// </summary>
         /// <remarks>
@@ -60,13 +78,22 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.Button btnStartPractical;
 
         /// <summary>
-        /// dlPracticalQuestions control.
+        /// pnlExamArea control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DataList dlPracticalQuestions;
+        protected global::System.Web.UI.WebControls.Panel pnlExamArea;
+
+        /// <summary>
+        /// pdfViewerFrame control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlIframe pdfViewerFrame;
 
         /// <summary>
         /// txtPracticalAnswer control.

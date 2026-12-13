@@ -106,13 +106,60 @@
                         CssClass="form-label"></asp:Label>
 
                     <asp:DropDownList ID="ddlRole" runat="server"
-                        CssClass="form-select">
+                        CssClass="form-select"
+                        AutoPostBack="true"
+                        OnSelectedIndexChanged="ddlRole_SelectedIndexChanged">
                         <asp:ListItem Text="Select Role" Value="" />
                         <asp:ListItem Text="Student" Value="Student" />
                         <asp:ListItem Text="Faculty" Value="Faculty" />
                         <asp:ListItem Text="Evaluator" Value="Evaluator" />
                     </asp:DropDownList>
                 </div>
+
+                <!-- Student Specific Fields (Visible only when Role = Student) -->
+                <asp:Panel ID="pnlStudentFields" runat="server" Visible="false">
+
+                    <!-- Enrollment No -->
+                    <div class="mb-3">
+                        <asp:Label ID="lblEnrollment" runat="server"
+                            Text="Enrollment No."
+                            CssClass="form-label"></asp:Label>
+
+                        <asp:TextBox ID="txtEnrollment" runat="server"
+                            CssClass="form-control"
+                            placeholder="e.g. 24010101001"></asp:TextBox>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="mb-3">
+                        <asp:Label ID="lblDepartment" runat="server"
+                            Text="Department"
+                            CssClass="form-label"></asp:Label>
+
+                        <asp:DropDownList ID="ddlDepartment" runat="server"
+                            CssClass="form-select">
+                        </asp:DropDownList>
+                    </div>
+
+                    <!-- Semester -->
+                    <div class="mb-3">
+                        <asp:Label ID="lblSemester" runat="server"
+                            Text="Semester"
+                            CssClass="form-label"></asp:Label>
+
+                        <asp:DropDownList ID="ddlSemester" runat="server"
+                            CssClass="form-select">
+                            <asp:ListItem Text="Select Semester" Value="" />
+                            <asp:ListItem Text="Sem 1" Value="Sem 1" />
+                            <asp:ListItem Text="Sem 2" Value="Sem 2" />
+                            <asp:ListItem Text="Sem 3" Value="Sem 3" />
+                            <asp:ListItem Text="Sem 4" Value="Sem 4" />
+                            <asp:ListItem Text="Sem 5" Value="Sem 5" />
+                            <asp:ListItem Text="Sem 6" Value="Sem 6" />
+                        </asp:DropDownList>
+                    </div>
+
+                </asp:Panel>
 
                 <!-- 2. Full Name -->
                 <div class="mb-3">
@@ -164,7 +211,8 @@
                 <!-- Register Button -->
                 <asp:Button ID="btnRegister" runat="server"
                     Text="Create Account"
-                    CssClass="register-btn" OnClick="btnRegister_Click" />
+                    CssClass="register-btn"
+                    OnClick="btnRegister_Click" />
 
                 <div class="login-link">
                     Already have an account?

@@ -21,7 +21,7 @@
 
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
 
-    <!-- Active and Recent Examination Sessions -->
+<%--     Active and Recent Examination Sessions --%>
 
     <div class="card">
 
@@ -48,17 +48,17 @@
 
                     <Columns>
 
-                        <!-- Exam Name -->
+                      <%--   Exam Name --%>
                         <asp:BoundField
                             DataField="ExamName"
                             HeaderText="Exam Name" />
 
-                        <!-- Total Students -->
+<%--                         Total Students --%>
                         <asp:BoundField
                             DataField="TotalStudents"
                             HeaderText="Total Students" />
 
-                        <!-- Active Students -->
+                      <%--   Active Students --%>
                         <asp:TemplateField HeaderText="Active Students">
 
                             <ItemTemplate>
@@ -73,12 +73,12 @@
 
                         </asp:TemplateField>
 
-                        <!-- Completed Students -->
+                       <%--  Completed Students --%>
                         <asp:BoundField
                             DataField="CompletedStudents"
                             HeaderText="Completed Students" />
 
-                        <!-- Tab Change Violations -->
+                      <%--   Tab Change Violations --%>
                         <asp:TemplateField HeaderText="Tab Change Violations">
 
                             <ItemTemplate>
@@ -93,7 +93,7 @@
 
                         </asp:TemplateField>
 
-                        <!-- Exam Status -->
+                       <%--  Exam Status --%>
                         <asp:TemplateField HeaderText="Exam Status">
 
                             <ItemTemplate>

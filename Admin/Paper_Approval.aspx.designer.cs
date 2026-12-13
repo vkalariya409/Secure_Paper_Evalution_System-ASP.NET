@@ -33,13 +33,22 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.GridView gvPaperApproval;
 
         /// <summary>
-        /// hfPaperID control.
+        /// paperModal control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfPaperID;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl paperModal;
+
+        /// <summary>
+        /// btnCloseModal control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.LinkButton btnCloseModal;
 
         /// <summary>
         /// lblPaperName control.
@@ -168,6 +177,15 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.TextBox txtApprovalStatus;
 
         /// <summary>
+        /// divPaperFile control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divPaperFile;
+
+        /// <summary>
         /// lblQuestionPaperFile control.
         /// </summary>
         /// <remarks>
@@ -177,22 +195,40 @@ namespace Secure_Paper_Evalution_System.Admin
         protected global::System.Web.UI.WebControls.Label lblQuestionPaperFile;
 
         /// <summary>
-        /// lnkQuestionPaper control.
+        /// btnDownloadPaper control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HyperLink lnkQuestionPaper;
+        protected global::System.Web.UI.WebControls.LinkButton btnDownloadPaper;
 
         /// <summary>
-        /// btnApprove control.
+        /// divQuizPreview control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnApprove;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divQuizPreview;
+
+        /// <summary>
+        /// gvQuizPreview control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.GridView gvQuizPreview;
+
+        /// <summary>
+        /// btnClose control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnClose;
 
         /// <summary>
         /// btnReject control.
@@ -202,5 +238,14 @@ namespace Secure_Paper_Evalution_System.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnReject;
+
+        /// <summary>
+        /// btnApprove control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnApprove;
     }
 }

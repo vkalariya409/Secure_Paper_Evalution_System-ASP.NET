@@ -1,5 +1,4 @@
-﻿
-<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Dashboard" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Dashboard" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Admin Dashboard - SecurePaper
@@ -20,7 +19,7 @@
 
     <asp:HyperLink ID="lnkPaperApproval"
         runat="server"
-        NavigateUrl="~/Admin/PaperApproval.aspx"
+        NavigateUrl="~/Admin/Paper_Approval.aspx"
         CssClass="btn btn-sp-primary">
 
         <i class="bi bi-file-earmark-lock"></i>
@@ -47,7 +46,7 @@
                 <div class="sp-stat-details">
 
                     <h3>
-                        <asp:Label ID="lblTotalStudents" runat="server"></asp:Label>
+                        <asp:Label ID="lblTotalStudents" runat="server" Text="0"></asp:Label>
                     </h3>
 
                     <p>Total Students</p>
@@ -71,7 +70,7 @@
                 <div class="sp-stat-details">
 
                     <h3>
-                        <asp:Label ID="lblTotalFaculty" runat="server"></asp:Label>
+                        <asp:Label ID="lblTotalFaculty" runat="server" Text="0"></asp:Label>
                     </h3>
 
                     <p>Total Faculty</p>
@@ -95,7 +94,7 @@
                 <div class="sp-stat-details">
 
                     <h3>
-                        <asp:Label ID="lblTotalEvaluators" runat="server"></asp:Label>
+                        <asp:Label ID="lblTotalEvaluators" runat="server" Text="0"></asp:Label>
                     </h3>
 
                     <p>Total Evaluators</p>
@@ -119,7 +118,7 @@
                 <div class="sp-stat-details">
 
                     <h3>
-                        <asp:Label ID="lblTotalDepartments" runat="server"></asp:Label>
+                        <asp:Label ID="lblTotalDepartments" runat="server" Text="0"></asp:Label>
                     </h3>
 
                     <p>Total Departments</p>
@@ -143,7 +142,7 @@
                 <div class="sp-stat-details">
 
                     <h3>
-                        <asp:Label ID="lblTotalSubjects" runat="server"></asp:Label>
+                        <asp:Label ID="lblTotalSubjects" runat="server" Text="0"></asp:Label>
                     </h3>
 
                     <p>Total Subjects</p>
@@ -167,7 +166,7 @@
                 <div class="sp-stat-details">
 
                     <h3>
-                        <asp:Label ID="lblTotalExams" runat="server"></asp:Label>
+                        <asp:Label ID="lblTotalExams" runat="server" Text="0"></asp:Label>
                     </h3>
 
                     <p>Total Exams</p>
@@ -191,7 +190,7 @@
                 <div class="sp-stat-details">
 
                     <h3>
-                        <asp:Label ID="lblActiveExams" runat="server"></asp:Label>
+                        <asp:Label ID="lblActiveExams" runat="server" Text="0"></asp:Label>
                     </h3>
 
                     <p>Active Exams</p>

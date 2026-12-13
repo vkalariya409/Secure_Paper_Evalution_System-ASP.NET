@@ -1,6 +1,4 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="Secure_Paper_Evalution_System.Login" %>
-
-<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Login - SecurePaper Examination Management System</title>
@@ -54,7 +52,8 @@
             </div>
 
             <div class="d-grid mt-4">
-<asp:Button ID="btnLogin" runat="server" Text="Sign In" CssClass="btn btn-sp-primary py-2" OnClick="btnLogin_Click" />            </div>
+                <asp:Button ID="btnLogin" runat="server" Text="Sign In" CssClass="btn btn-sp-primary py-2" OnClick="btnLogin_Click" />
+            </div>
 
             <div class="mt-4 pt-3 border-top text-center">
                 <p class="small text-muted mb-2">

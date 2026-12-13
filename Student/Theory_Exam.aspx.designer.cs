@@ -60,6 +60,24 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.Button btnTopSubmit;
 
         /// <summary>
+        /// pnlStartCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlStartCard;
+
+        /// <summary>
+        /// lblLockHeading control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblLockHeading;
+
+        /// <summary>
         /// lblStartSubject control.
         /// </summary>
         /// <remarks>
@@ -69,13 +87,13 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.Label lblStartSubject;
 
         /// <summary>
-        /// lblTotalQuestions control.
+        /// lblExamDate control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTotalQuestions;
+        protected global::System.Web.UI.WebControls.Label lblExamDate;
 
         /// <summary>
         /// lblDuration control.
@@ -87,6 +105,15 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.Label lblDuration;
 
         /// <summary>
+        /// lblLockMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblLockMessage;
+
+        /// <summary>
         /// btnStartExam control.
         /// </summary>
         /// <remarks>
@@ -96,13 +123,22 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.Button btnStartExam;
 
         /// <summary>
-        /// lblCurrentQuestion control.
+        /// pnlExamArea control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblCurrentQuestion;
+        protected global::System.Web.UI.WebControls.Panel pnlExamArea;
+
+        /// <summary>
+        /// pdfTheoryFrame control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlIframe pdfTheoryFrame;
 
         /// <summary>
         /// lblSaveStatus control.
@@ -114,24 +150,6 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.Label lblSaveStatus;
 
         /// <summary>
-        /// lblQuestionText control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblQuestionText;
-
-        /// <summary>
-        /// lblQuestionMarks control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblQuestionMarks;
-
-        /// <summary>
         /// txtTheoryAnswer control.
         /// </summary>
         /// <remarks>
@@ -141,31 +159,22 @@ namespace Secure_Paper_Evalution_System.Student
         protected global::System.Web.UI.WebControls.TextBox txtTheoryAnswer;
 
         /// <summary>
-        /// btnPreviousQuestion control.
+        /// btnSaveDraft control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnPreviousQuestion;
+        protected global::System.Web.UI.WebControls.Button btnSaveDraft;
 
         /// <summary>
-        /// btnNextQuestion control.
+        /// btnSubmitMain control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNextQuestion;
-
-        /// <summary>
-        /// dlQuestionNavigation control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DataList dlQuestionNavigation;
+        protected global::System.Web.UI.WebControls.Button btnSubmitMain;
 
         /// <summary>
         /// btnSideSubmit control.
@@ -184,5 +193,41 @@ namespace Secure_Paper_Evalution_System.Student
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView gvActivityLog;
+
+        /// <summary>
+        /// pnlResultCard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlResultCard;
+
+        /// <summary>
+        /// hfEndTime control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hfEndTime;
+
+        /// <summary>
+        /// hfViolationCount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hfViolationCount;
+
+        /// <summary>
+        /// btnLogViolation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnLogViolation;
     }
 }

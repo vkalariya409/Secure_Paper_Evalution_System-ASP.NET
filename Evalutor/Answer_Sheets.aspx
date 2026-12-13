@@ -48,7 +48,9 @@
                     CssClass="table table-hover align-middle mb-0"
                     GridLines="None"
                     EmptyDataText="No answer sheets found."
-                    DataKeyNames="AnswerSheetID">
+                    DataKeyNames="AnswerSheetID"
+                    OnRowEditing="gvAnswerSheets_RowEditing"
+                    OnRowDeleting="gvAnswerSheets_RowDeleting">
 
                     <Columns>
 
@@ -125,7 +127,7 @@
                                         CommandArgument='<%# Eval("AnswerSheetID") %>'
                                         CssClass="sp-action-btn delete"
                                         ToolTip="Delete"
-                                        OnClientClick="return false;">
+                                        OnClientClick="return confirm('Are you sure you want to delete this answer sheet?');">
 
                                         <i class="bi bi-trash"></i>
 

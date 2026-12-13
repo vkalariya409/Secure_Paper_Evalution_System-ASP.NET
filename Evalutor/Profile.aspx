@@ -120,7 +120,8 @@
                         </label>
 
                         <asp:TextBox ID="txtSpecialization" runat="server"
-                            CssClass="form-control">
+                            CssClass="form-control"
+                            ReadOnly="true">
                         </asp:TextBox>
 
                     </div>
@@ -130,7 +131,8 @@
 
                         <asp:Button ID="btnUpdateProfile" runat="server"
                             Text="Update Profile"
-                            CssClass="btn btn-sp-primary px-4" />
+                            CssClass="btn btn-sp-primary px-4"
+                            OnClick="btnUpdateProfile_Click" />
 
                     </div>
 

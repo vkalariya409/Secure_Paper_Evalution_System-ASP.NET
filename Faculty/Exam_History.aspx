@@ -68,14 +68,24 @@
                             HeaderText="Exam Type" />
 
                         <asp:BoundField DataField="UploadDate"
-                            HeaderText="Upload Date"
-                            DataFormatString="{0:dd-MM-yyyy}" />
+                            HeaderText="Upload Date" />
 
-                        <asp:TemplateField HeaderText="Encrypted File">
+                        <asp:TemplateField HeaderText="Exam Schedule">
+                            <ItemTemplate>
+                                <span class="small text-muted">
+                                    <%# Eval("ExamDate") %> (<%# Eval("StartTime") %> - <%# Eval("EndTime") %>)
+                                </span>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+
+                        <asp:TemplateField HeaderText="Encrypted File / Mode">
                             <ItemTemplate>
                                 <code>
-                                    <%# Eval("EncryptedFile") %>
+                                    <%# Eval("FilePath") %>
                                 </code>
+                                <span class="badge bg-secondary ms-1">
+                                    <%# Eval("EncryptionStatus") %>
+                                </span>
                             </ItemTemplate>
                         </asp:TemplateField>
 

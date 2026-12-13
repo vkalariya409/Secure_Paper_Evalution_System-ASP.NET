@@ -135,7 +135,7 @@
                     <div class="sp-nav-item">
                         <asp:HyperLink ID="lnkSubjects"
                             runat="server"
-                            NavigateUrl="~/Admin/ManageSubjects.aspx"
+                            NavigateUrl="~/Admin/Manage_Subject.aspx"
                             CssClass="sp-nav-link">
 
                             <i class="bi bi-journal-text"></i>
@@ -165,7 +165,7 @@
                     <div class="sp-nav-item">
                         <asp:HyperLink ID="lnkPaperApproval"
                             runat="server"
-                            NavigateUrl="~/Admin/PaperApproval.aspx"
+                            NavigateUrl="~/Admin/Paper_Approval.aspx"
                             CssClass="sp-nav-link">
 
                             <i class="bi bi-file-earmark-lock"></i>
@@ -177,7 +177,7 @@
                     <div class="sp-nav-item">
                         <asp:HyperLink ID="lnkExamMonitoring"
                             runat="server"
-                            NavigateUrl="~/Admin/ExamMonitoring.aspx"
+                            NavigateUrl="~/Admin/Exam_Monitoring.aspx"
                             CssClass="sp-nav-link">
 
                             <i class="bi bi-display"></i>

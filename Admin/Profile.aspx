@@ -112,10 +112,12 @@
                     <div class="d-flex justify-content-end gap-2">
                         <asp:Button ID="btnCancelProfile" runat="server"
                             Text="Cancel" CssClass="btn btn-light"
-                            CausesValidation="false" />
+                            CausesValidation="false"
+                            OnClick="btnCancelProfile_Click" />
 
                         <asp:Button ID="btnUpdateProfile" runat="server"
-                            Text="Save Changes" CssClass="btn btn-primary" />
+                            Text="Save Changes" CssClass="btn btn-primary"
+                            OnClick="btnUpdateProfile_Click" />
                     </div>
 
                 </div>
@@ -159,7 +161,8 @@
 
                     <div class="d-flex justify-content-end mt-4">
                         <asp:Button ID="btnChangePassword" runat="server"
-                            Text="Change Password" CssClass="btn btn-primary" />
+                            Text="Change Password" CssClass="btn btn-primary"
+                            OnClick="btnChangePassword_Click" />
                     </div>
 
                 </div>

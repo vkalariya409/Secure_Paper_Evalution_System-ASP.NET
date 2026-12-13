@@ -1,10 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.IO;
 using System.Data;
 using System.Data.SqlClient;
 using System.Configuration;
@@ -13,61 +8,84 @@ namespace Secure_Paper_Evalution_System
 {
     public partial class Login : System.Web.UI.Page
     {
-        User_bl cs = new User_bl();
         SqlConnection con;
-        SqlCommand cmd;
         SqlDataAdapter da;
         DataSet ds;
+
+        string s = ConfigurationManager.ConnectionStrings["db"].ConnectionString;
+
+        void startcon()
+        {
+            con = new SqlConnection(s);
+            con.Open();
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
 
         }
-        void startcon()
-        {
-            cs = new User_bl();
-        }
+
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            if (ddlRole.SelectedValue.ToLower() == "admin")
+            if (ddlRole.SelectedValue == "" || txtIdentifier.Text == "" || txtPassword.Text == "")
             {
-                if (txtIdentifier.Text.Trim() == "admin@gmail.com" && txtPassword.Text.Trim() == "admin123")
-                {
-                    Session["unm"] = txtIdentifier.Text.Trim();
-                    Response.Redirect("Admin/Dashboard.aspx");
-                }
-                else
-                {
-                    Response.Write("<script>alert('Invalid Admin Email or password')</script>");
-                }
+                lblLoginMessage.Text = "Please select role and enter credentials.";
+                lblLoginMessage.CssClass = "alert alert-danger d-block py-2 small";
+                return;
+            }
 
+            string role = ddlRole.SelectedValue;
+            string id = txtIdentifier.Text;
+            string pass = txtPassword.Text;
 
+            // 1. Admin Login Check with Session
+            if (role == "admin" && id == "admin@gmail.com" && pass == "admin123")
+            {
+                Session["Role"] = "Admin";
+                Session["FullName"] = "Administrator";
+                Session["Email"] = "admin@gmail.com";
+                Response.Redirect("~/Admin/Dashboard.aspx");
+                return;
+            }
+
+            // 2. Database Login Check (Faculty, Student, Evaluator)
+            startcon();
+            da = new SqlDataAdapter("select * from User_tbl where Role='" + role + "' and Password='" + pass + "' and (Email='" + id + "' or EnrollmentNo='" + id + "' or CAST(U_Id as varchar)='" + id + "')", con);
+            ds = new DataSet();
+            da.Fill(ds);
+
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                // Save Session for Security
+                Session["U_Id"] = ds.Tables[0].Rows[0]["U_Id"].ToString();
+                Session["FullName"] = ds.Tables[0].Rows[0]["FullName"].ToString();
+                Session["Email"] = ds.Tables[0].Rows[0]["Email"].ToString();
+                Session["Role"] = ds.Tables[0].Rows[0]["Role"].ToString();
+
+                if (role == "admin")
+                {
+                    Response.Redirect("~/Admin/Dashboard.aspx");
+                }
+                else if (role == "faculty")
+                {
+                    Response.Redirect("~/Faculty/Dashboard.aspx");
+                }
+                else if (role == "student")
+                {
+                    Session["EnrollmentNo"] = ds.Tables[0].Rows[0]["EnrollmentNo"].ToString();
+                    Session["Department"] = ds.Tables[0].Rows[0]["Department"].ToString();
+                    Session["Semester"] = ds.Tables[0].Rows[0]["Semester"].ToString();
+                    Response.Redirect("~/Student/Dashboard.aspx");
+                }
+                else if (role == "evaluator")
+                {
+                    Response.Redirect("~/Evalutor/Dashboard.aspx");
+                }
             }
             else
             {
-                con = new SqlConnection();
-                con = cs.getcon();
-                cmd = new SqlCommand("select count(*) from User_tbl where Email='" + txtIdentifier.Text + "' and Password='" + txtPassword.Text + "' and Role='" + ddlRole.SelectedItem.Text + "'", con);
-                int count = Convert.ToInt32(cmd.ExecuteScalar());
-                if (count > 0)
-                {
-                    Session["unm"] = txtIdentifier.Text;
-                    if (ddlRole.SelectedValue == "faculty")
-                    {
-                        Response.Redirect("Faculty/Dashboard.aspx");
-                    }
-                    else if (ddlRole.SelectedValue == "student")
-                    {
-                        Response.Redirect("Student/Dashboard.aspx");
-                    }
-                    else if (ddlRole.SelectedValue == "evaluator")
-                    {
-                        Response.Redirect("Evalutor/Dashboard.aspx");
-                    }
-                }
-                else
-                {
-                    Response.Write("<script>alert('Invalid Email or password')</script>");
-                }
+                lblLoginMessage.Text = "Invalid Role, Email/Enrollment, or Password!";
+                lblLoginMessage.CssClass = "alert alert-danger d-block py-2 small";
             }
         }
     }
