@@ -11,7 +11,10 @@ namespace Secure_Paper_Evalution_System.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (Session["unm"] == null)
+            {
+                Response.Redirect("~/Login.aspx");
+            }
         }
     }
 }
