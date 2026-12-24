@@ -24,7 +24,7 @@ namespace Secure_Paper_Evalution_System.Evalutor
 
             string dept = "";
 
-            // Logged-in Evaluator no Department check karo (User_tbl columns: U_Id, Email, FullName, Department)
+            // Logged-in Evaluator no Department check 
             if (Session["U_Id"] != null)
             {
                 SqlDataAdapter daUser = new SqlDataAdapter("select Department from User_tbl where U_Id=" + Session["U_Id"].ToString(), con);
@@ -52,7 +52,7 @@ namespace Secure_Paper_Evalution_System.Evalutor
             ds = new DataSet();
             da.Fill(ds);
 
-            // Jo department filter thi koi subject na male to badha active subjects batavo
+            // Jo department filter thi koi subject na male to badha active subjects batava
             if (ds.Tables[0].Rows.Count == 0)
             {
                 da = new SqlDataAdapter("select * from Subject_tbl where Status='Active'", con);

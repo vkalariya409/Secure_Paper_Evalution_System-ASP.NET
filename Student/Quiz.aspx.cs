@@ -20,7 +20,7 @@ namespace Secure_Paper_Evalution_System.Student
             con = emp.getcon();
         }
 
-        void AddLog(string msg)
+        void AddLog(string msg)//live record batavva mate
         {
             DataTable dtLog = ViewState["ActivityLog"] as DataTable;
             if (dtLog == null)

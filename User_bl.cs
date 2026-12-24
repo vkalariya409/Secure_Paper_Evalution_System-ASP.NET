@@ -10,8 +10,7 @@ using System.Net.Mail;
 using System.Security.Cryptography;
 using System.Text;
 using System.Web;
-using System.Net;
-using System.Net.Mail;
+
 
 namespace Secure_Paper_Evalution_System
 {
@@ -108,8 +107,7 @@ namespace Secure_Paper_Evalution_System
             return ds;
         }
 
-        // Dropdown Fill Karva Mate Methods
-       
+        
       
         // Subject CRUD Methods
         public void insert_subject(string code, string name, string dept, string sem, string faculty, string status)
@@ -221,7 +219,6 @@ namespace Secure_Paper_Evalution_System
         }
 
         // Faculty Assigned Subjects
-        // Faculty Assigned Subjects (Updated column name to FacultyName)
         public DataSet select_faculty_subjects(string facultyName)
         {
             if (string.IsNullOrEmpty(facultyName))
@@ -252,51 +249,51 @@ namespace Secure_Paper_Evalution_System
         // 1. AES Encryption Method
         public string EncryptText(string plainText)
         {
-            string key = "SecurePaper@2026";
-            byte[] iv = new byte[16];
+            string key = "SecurePaper@2026"; // Secret key to lock/unlock text
+            byte[] iv = new byte[16]; // Security block to start encryption
             byte[] array;
 
-            using (Aes aes = Aes.Create())
+            using (Aes aes = Aes.Create()) // Create AES encryption object
             {
-                aes.Key = Encoding.UTF8.GetBytes(key);
-                aes.IV = iv;
-                ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+                aes.Key = Encoding.UTF8.GetBytes(key); // Convert key into bytes
+                aes.IV = iv; // Set security block (IV)
+                ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV); // Create encryptor with key & IV
 
-                using (MemoryStream ms = new MemoryStream())
+                using (MemoryStream ms = new MemoryStream()) // Store encrypted data in memory
                 {
-                    using (CryptoStream cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                    using (CryptoStream cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write)) // Encrypt data while writing
                     {
                         using (StreamWriter sw = new StreamWriter(cs))
                         {
-                            sw.Write(plainText);
+                            sw.Write(plainText); // Write plain text to encrypt it
                         }
-                        array = ms.ToArray();
+                        array = ms.ToArray(); // Convert encrypted data to byte array
                     }
                 }
             }
-            return Convert.ToBase64String(array);
+            return Convert.ToBase64String(array); // Return encrypted text as Base64 string
         }
 
         // 2. AES Decryption Method
         public string DecryptText(string cipherText)
         {
-            string key = "SecurePaper@2026";
-            byte[] iv = new byte[16];
-            byte[] buffer = Convert.FromBase64String(cipherText);
+            string key = "SecurePaper@2026"; // Same secret key used to unlock text
+            byte[] iv = new byte[16]; // Same security block (IV)
+            byte[] buffer = Convert.FromBase64String(cipherText); // Convert Base64 string back to byte array
 
-            using (Aes aes = Aes.Create())
+            using (Aes aes = Aes.Create()) // Create AES decryption object
             {
-                aes.Key = Encoding.UTF8.GetBytes(key);
-                aes.IV = iv;
-                ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+                aes.Key = Encoding.UTF8.GetBytes(key); // Convert key into bytes
+                aes.IV = iv; // Set security block (IV)
+                ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV); // Create decryptor to unlock data
 
-                using (MemoryStream ms = new MemoryStream(buffer))
+                using (MemoryStream ms = new MemoryStream(buffer)) // Load encrypted bytes into memory
                 {
-                    using (CryptoStream cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
+                    using (CryptoStream cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read)) // Decrypt data while reading
                     {
                         using (StreamReader sr = new StreamReader(cs))
                         {
-                            return sr.ReadToEnd();
+                            return sr.ReadToEnd(); // Read and return original plain text
                         }
                     }
                 }
@@ -306,15 +303,15 @@ namespace Secure_Paper_Evalution_System
         // 3. Time-Lock Check Method (Exam Date + StartTime thi EndTime vachhe j true)
         public bool IsExamTimeActive(string examDate, string startTime, string endTime)
         {
-            DateTime startDateTime = DateTime.Parse(examDate + " " + startTime);
-            DateTime endDateTime = DateTime.Parse(examDate + " " + endTime);
-            DateTime now = DateTime.Now;
+            DateTime startDateTime = DateTime.Parse(examDate + " " + startTime); // Combine exam date and start time
+            DateTime endDateTime = DateTime.Parse(examDate + " " + endTime); // Combine exam date and end time
+            DateTime now = DateTime.Now; // Get current system date and time
 
-            if (now >= startDateTime && now <= endDateTime)
+            if (now >= startDateTime && now <= endDateTime) // Check if current time is between start and end time
             {
-                return true;
+                return true; // Exam is currently active (unlock paper)
             }
-            return false;
+            return false; // Exam is not active (keep paper locked)
         }
 
         // 4. Insert Quiz Master into QuestionPaper_tbl & Return PaperID

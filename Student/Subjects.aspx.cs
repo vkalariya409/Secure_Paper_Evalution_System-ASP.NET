@@ -82,17 +82,19 @@ namespace Secure_Paper_Evalution_System.Student
             }
         }
 
+
         void loadStudyMaterials()
         {
-            DataTable dtMat = new DataTable();
-            dtMat.Columns.Add("FileName");
-            dtMat.Columns.Add("SubjectName");
-            dtMat.Columns.Add("FileType");
-            dtMat.Columns.Add("FilePath");
+            DataTable dtMat = new DataTable(); // Create an empty table to hold study material structure
+            dtMat.Columns.Add("FileName"); // Add column for file name
+            dtMat.Columns.Add("SubjectName"); // Add column for subject name
+            dtMat.Columns.Add("FileType"); // Add column for file type (e.g., PDF)
+            dtMat.Columns.Add("FilePath"); // Add column for file location path
 
-            gvStudyMaterials.DataSource = dtMat;
-            gvStudyMaterials.DataBind();
+            gvStudyMaterials.DataSource = dtMat; // Assign table to the GridView
+            gvStudyMaterials.DataBind(); // Bind and display data on screen
         }
+
 
         protected void Page_Load(object sender, EventArgs e)
         {

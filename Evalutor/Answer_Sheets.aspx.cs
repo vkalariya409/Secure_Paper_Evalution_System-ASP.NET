@@ -25,23 +25,7 @@ namespace Secure_Paper_Evalution_System.Evalutor
         {
             startcon();
 
-            string query = @"select 
-                                qr.ResultID as AnswerSheetID,
-                                qr.StudentName,
-                                isnull(u.Department, 'General') as Department,
-                                qp.Subject,
-                                qp.PaperName as ExamName,
-                                qp.ExamType,
-                                qp.FilePath as PdfPath,
-                                case 
-                                    when qr.ObtainedMarks > 0 then 'Evaluated'
-                                    else 'Pending'
-                                end as Status
-                             from QuizResult_tbl qr
-                             inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID
-                             left join User_tbl u on qr.StudentName = u.FullName
-                             where qp.ExamType = 'Theory' or qp.ExamType = 'Practical'
-                             order by qr.ResultID desc";
+            string query = "select qr.ResultID as AnswerSheetID, qr.StudentName, isnull(u.Department, 'General') as Department, qp.Subject, qp.PaperName as ExamName, qp.ExamType, qp.FilePath as PdfPath, case when qr.ObtainedMarks > 0 or isnull(qr.EvaluationStatus, '') = 'Evaluated' then 'Evaluated' else 'Pending' end as Status from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID left join User_tbl u on qr.StudentName = u.FullName where qp.ExamType = 'Theory' or qp.ExamType = 'Practical' order by qr.ResultID desc";
 
             da = new SqlDataAdapter(query, con);
             ds = new DataSet();
@@ -82,6 +66,7 @@ namespace Secure_Paper_Evalution_System.Evalutor
             gvAnswerSheets.DataSource = dt;
             gvAnswerSheets.DataBind();
         }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -93,7 +78,7 @@ namespace Secure_Paper_Evalution_System.Evalutor
         protected void gvAnswerSheets_RowEditing(object sender, GridViewEditEventArgs e)
         {
             int answerSheetId = Convert.ToInt32(gvAnswerSheets.DataKeys[e.NewEditIndex].Value);
-            Response.Redirect("~/Evalutor/Paper_Evaluation.aspx?id=" + answerSheetId);
+            Response.Redirect("~/Evalutor/Paper_Evalution.aspx?id=" + answerSheetId);
         }
 
         protected void gvAnswerSheets_RowDeleting(object sender, GridViewDeleteEventArgs e)

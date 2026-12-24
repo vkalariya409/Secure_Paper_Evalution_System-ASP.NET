@@ -1,41 +1,38 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Data;
+using System.Data.SqlClient;
 
 namespace Secure_Paper_Evalution_System.Faculty
 {
     public partial class Subjects : System.Web.UI.Page
     {
         User_bl emp;
-
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            startcon();
-            if (!IsPostBack)
-            {
-                fillsubjects();
-            }
-        }
+        SqlConnection con;
+        SqlDataAdapter da;
+        DataSet ds;
 
         void startcon()
         {
             emp = new User_bl();
-            emp.getcon();
+            con = emp.getcon();
         }
 
         void fillsubjects()
         {
-            string facultyName = "";
-            if (Session["FullName"] != null)
+            startcon();
+
+            string facultyName = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            string query = "select * from Subject_tbl where Status='Active'";
+
+            if (facultyName != "")
             {
-                facultyName = Session["FullName"].ToString();
+                query += " and FacultyName='" + facultyName + "'";
             }
 
-            DataSet ds = emp.select_faculty_subjects(facultyName);
+            da = new SqlDataAdapter(query, con);
+            ds = new DataSet();
+            da.Fill(ds);
 
             if (ds.Tables[0].Rows.Count > 0)
             {
@@ -48,6 +45,14 @@ namespace Secure_Paper_Evalution_System.Faculty
                 dlSubjects.DataSource = null;
                 dlSubjects.DataBind();
                 lblNoSubjects.Visible = true;
+            }
+        }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                fillsubjects();
             }
         }
     }

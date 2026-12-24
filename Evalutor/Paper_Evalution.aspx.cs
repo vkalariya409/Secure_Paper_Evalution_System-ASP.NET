@@ -221,9 +221,9 @@ namespace Secure_Paper_Evalution_System.Evalutor
 
                 if (Session["EvalOtp"] != null && enteredOtp == Session["EvalOtp"].ToString())
                 {
-                    pnlOtpVerification.Visible = false;
-                    pnlEvaluationWorkspace.Visible = true;
-                    loadEvaluationWorkspace();
+                    pnlOtpVerification.Visible = false;//check otp expired or not
+                    pnlEvaluationWorkspace.Visible = true;//check same otp 
+                    loadEvaluationWorkspace();//load ans ppeper
                 }
                 else
                 {
