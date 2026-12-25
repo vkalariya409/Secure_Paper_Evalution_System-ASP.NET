@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -23,31 +23,30 @@ namespace Secure_Paper_Evalution_System.Student
         {
             startcon();
 
-            da = new SqlDataAdapter("select * from QuestionPaper_tbl where ApprovalStatus='Approved' order by PaperID desc", con);
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            string query = "select PaperID, PaperName as ExamName, Subject, ExamType, isnull(ExamDate, '') as ExamDate, isnull(StartTime, '') as StartTime, isnull(EndTime, '') as EndTime from QuestionPaper_tbl where ApprovalStatus='Approved'";
+            if (name != "")
+            {
+                query += " and PaperID not in (select isnull(PaperID, 0) from QuizResult_tbl where StudentName='" + name + "')";
+            }
+            query += " order by PaperID desc";
+
+            da = new SqlDataAdapter(query, con);
             ds = new DataSet();
             da.Fill(ds);
 
-            DataTable dt = new DataTable();
-            dt.Columns.Add("ExamName");
-            dt.Columns.Add("Subject");
-            dt.Columns.Add("ExamType");
-            dt.Columns.Add("ExamDate");
-            dt.Columns.Add("ExamTime");
-            dt.Columns.Add("Duration");
-            dt.Columns.Add("ExamStatus");
-            dt.Columns.Add("ExamPage");
+            ds.Tables[0].Columns.Add("ExamTime");
+            ds.Tables[0].Columns.Add("Duration");
+            ds.Tables[0].Columns.Add("ExamStatus");
+            ds.Tables[0].Columns.Add("ExamPage");
 
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
-                DataRow r = ds.Tables[0].Rows[i];
-
-                string paperId = r["PaperID"].ToString();
-                string examName = r["PaperName"].ToString();
-                string subject = r["Subject"].ToString();
-                string examType = r["ExamType"].ToString();
-                string examDate = r["ExamDate"] != DBNull.Value ? r["ExamDate"].ToString() : "";
-                string startTime = r["StartTime"] != DBNull.Value ? r["StartTime"].ToString() : "";
-                string endTime = r["EndTime"] != DBNull.Value ? r["EndTime"].ToString() : "";
+                string paperId = ds.Tables[0].Rows[i]["PaperID"].ToString();
+                string examType = ds.Tables[0].Rows[i]["ExamType"].ToString();
+                string examDate = ds.Tables[0].Rows[i]["ExamDate"].ToString();
+                string startTime = ds.Tables[0].Rows[i]["StartTime"].ToString();
+                string endTime = ds.Tables[0].Rows[i]["EndTime"].ToString();
 
                 // Duration minutes calculate 
                 string durationMins = "60";
@@ -79,11 +78,13 @@ namespace Secure_Paper_Evalution_System.Student
                     targetPage = "Practical.aspx?PaperID=" + paperId;
                 }
 
-                dt.Rows.Add( examName,subject, examType,examDate,startTime + " - " + endTime,durationMins,status, targetPage);
-
+                ds.Tables[0].Rows[i]["ExamTime"] = startTime + " - " + endTime;
+                ds.Tables[0].Rows[i]["Duration"] = durationMins;
+                ds.Tables[0].Rows[i]["ExamStatus"] = status;
+                ds.Tables[0].Rows[i]["ExamPage"] = targetPage;
             }
 
-            gvUpcomingExams.DataSource = dt;
+            gvUpcomingExams.DataSource = ds;
             gvUpcomingExams.DataBind();
         }
 

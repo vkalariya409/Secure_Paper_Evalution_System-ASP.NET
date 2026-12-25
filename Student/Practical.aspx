@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Practical Examination" Language="C#" MasterPageFile="~/Student/Student.master" AutoEventWireup="true" CodeBehind="Practical.aspx.cs" Inherits="Secure_Paper_Evalution_System.Student.Practical" %>
+<%@ Page Title="Practical Examination" Language="C#" MasterPageFile="~/Student/Student.master" AutoEventWireup="true" CodeBehind="Practical.aspx.cs" Inherits="Secure_Paper_Evalution_System.Student.Practical" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Practical Examination - SecurePaper</title>
@@ -164,5 +164,54 @@
         </asp:Panel>
 
     </div>
+
+    <!-- Tab-Switch / Alt+Tab Violation Detection for Practical Exam -->
+    <asp:HiddenField ID="hfExamActive" runat="server" Value="0" />
+    <asp:HiddenField ID="hfViolationCount" runat="server" Value="0" />
+    <asp:Button ID="btnLogViolation" runat="server" Style="display:none;" OnClick="btnLogViolation_Click" CausesValidation="false" />
+
+    <script type="text/javascript">
+        var isPracticalActive = document.getElementById('<%= hfExamActive.ClientID %>').value === "1";
+        var lastViolationTime = 0;
+
+        function triggerPracticalViolation(reason) {
+            if (!isPracticalActive) return;
+
+            var now = new Date().getTime();
+            if (now - lastViolationTime < 1500) return;
+            lastViolationTime = now;
+
+            var hfCount = document.getElementById('<%= hfViolationCount.ClientID %>');
+            var count = parseInt(hfCount.value || "0") + 1;
+            hfCount.value = count;
+
+            if (count >= 3) {
+                alert("SECURITY VIOLATION (" + count + "/3): " + reason + "\nMaximum limit reached! Your practical exam is being auto-submitted.");
+                document.getElementById('<%= btnSubmitPractical.ClientID %>').click();
+            } else {
+                alert("WARNING! Violation (" + count + "/3): " + reason + "\nDo NOT switch tabs or press Alt+Tab during the practical exam.");
+                document.getElementById('<%= btnLogViolation.ClientID %>').click();
+            }
+        }
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden && isPracticalActive) {
+                triggerPracticalViolation("Browser Tab Switched or Minimized");
+            }
+        });
+
+        window.addEventListener("blur", function () {
+            if (isPracticalActive) {
+                setTimeout(function () {
+                    if (document.activeElement && document.activeElement.tagName === "IFRAME") {
+                        return;
+                    }
+                    if (!document.hasFocus()) {
+                        triggerPracticalViolation("Window Focus Lost (Alt+Tab or External App Opened)");
+                    }
+                }, 150);
+            }
+        });
+    </script>
 
 </asp:Content>

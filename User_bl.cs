@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -209,10 +209,96 @@ namespace Secure_Paper_Evalution_System
             cmd.ExecuteNonQuery();
         }
 
-        // Exam Monitoring Method
+        // Exam Monitoring Methods
         public DataSet select_monitoring()
         {
-            da = new SqlDataAdapter("select * from ExamMonitoring_tbl", con);
+            da = new SqlDataAdapter("select * from ExamMonitoring_tbl order by Violations desc, MonitorID desc", con);
+            ds = new DataSet();
+            da.Fill(ds);
+            return ds;
+        }
+
+        public void record_exam_start(string examName)
+        {
+            cmd = new SqlCommand("select count(*) from ExamMonitoring_tbl where ExamName='" + examName + "'", con);
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
+
+            if (count > 0)
+            {
+                cmd = new SqlCommand("update ExamMonitoring_tbl set TotalStudents=TotalStudents+1, ActiveStudents=ActiveStudents+1, Status='Live' where ExamName='" + examName + "'", con);
+            }
+            else
+            {
+                cmd = new SqlCommand("insert into ExamMonitoring_tbl (ExamName, TotalStudents, ActiveStudents, CompletedStudents, Violations, Status) values ('" + examName + "', 1, 1, 0, 0, 'Live')", con);
+            }
+            cmd.ExecuteNonQuery();
+        }
+
+        public void record_tab_violation(string examName)
+        {
+            cmd = new SqlCommand("select count(*) from ExamMonitoring_tbl where ExamName='" + examName + "'", con);
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
+
+            if (count > 0)
+            {
+                cmd = new SqlCommand("update ExamMonitoring_tbl set Violations=Violations+1, Status='Live' where ExamName='" + examName + "'", con);
+            }
+            else
+            {
+                cmd = new SqlCommand("insert into ExamMonitoring_tbl (ExamName, TotalStudents, ActiveStudents, CompletedStudents, Violations, Status) values ('" + examName + "', 1, 1, 0, 1, 'Live')", con);
+            }
+            cmd.ExecuteNonQuery();
+        }
+
+        public void record_exam_complete(string examName)
+        {
+            cmd = new SqlCommand("select count(*) from ExamMonitoring_tbl where ExamName='" + examName + "'", con);
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
+
+            if (count > 0)
+            {
+                cmd = new SqlCommand("update ExamMonitoring_tbl set ActiveStudents=ActiveStudents-1, CompletedStudents=CompletedStudents+1, Status='Completed' where ExamName='" + examName + "' and ActiveStudents > 0", con);
+            }
+            else
+            {
+                cmd = new SqlCommand("insert into ExamMonitoring_tbl (ExamName, TotalStudents, ActiveStudents, CompletedStudents, Violations, Status) values ('" + examName + "', 1, 0, 1, 0, 'Completed')", con);
+            }
+            cmd.ExecuteNonQuery();
+        }
+
+        public int get_total_violations()
+        {
+            cmd = new SqlCommand("select isnull(sum(Violations), 0) from ExamMonitoring_tbl", con);
+            return Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        public DataSet select_violation_exams()
+        {
+            da = new SqlDataAdapter("select * from ExamMonitoring_tbl where Violations > 0 order by Violations desc", con);
+            ds = new DataSet();
+            da.Fill(ds);
+            return ds;
+        }
+
+        // Public Index Page Methods (Departments & Faculty)
+        public DataSet select_departments_with_count()
+        {
+            string query = "select d.DepartmentID, d.DepartmentCode, d.DepartmentName, d.HeadOfDepartment, " +
+                           "(select count(*) from Subject_tbl s where s.Department = d.DepartmentName) as SubjectCount " +
+                           "from Department_tbl d order by d.DepartmentID";
+            da = new SqlDataAdapter(query, con);
+            ds = new DataSet();
+            da.Fill(ds);
+            return ds;
+        }
+
+        public DataSet select_faculty_directory()
+        {
+            string query = "select u.U_Id, u.FullName as FacultyName, u.Email, " +
+                           "isnull((select top 1 s.Department from Subject_tbl s where s.FacultyName = u.FullName), 'General Department') as DepartmentName, " +
+                           "'Faculty Member' as Designation " +
+                           "from User_tbl u where u.Role='Faculty' order by u.U_Id";
+            da = new SqlDataAdapter(query, con);
             ds = new DataSet();
             da.Fill(ds);
             return ds;

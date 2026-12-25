@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Online Quiz Examination" Language="C#" MasterPageFile="~/Student/Student.master" AutoEventWireup="true" CodeBehind="Quiz.aspx.cs" Inherits="Secure_Paper_Evalution_System.Student.Quiz" %>
+<%@ Page Title="Online Quiz Examination" Language="C#" MasterPageFile="~/Student/Student.master" AutoEventWireup="true" CodeBehind="Quiz.aspx.cs" Inherits="Secure_Paper_Evalution_System.Student.Quiz" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Online Quiz Examination - SecurePaper</title>
@@ -205,9 +205,14 @@
 
     <!-- Auto Countdown Timer & Tab-Switch Violation Detection -->
     <asp:HiddenField ID="hfEndTime" runat="server" />
+    <asp:HiddenField ID="hfViolationCount" runat="server" Value="0" />
+    <asp:Button ID="btnLogViolation" runat="server" Style="display:none;" OnClick="btnLogViolation_Click" CausesValidation="false" />
     <script type="text/javascript">
         var endTimeStr = document.getElementById('<%= hfEndTime.ClientID %>').value;
-        if (endTimeStr) {
+        var isExamActive = (endTimeStr !== "" && endTimeStr !== null);
+        var lastViolationTime = 0;
+
+        if (isExamActive) {
             var countDownDate = new Date(endTimeStr).getTime();
             var timerInterval = setInterval(function () {
                 var now = new Date().getTime();
@@ -225,6 +230,39 @@
                 }
             }, 1000);
         }
+
+        function triggerViolation(reason) {
+            if (!isExamActive) return;
+
+            var now = new Date().getTime();
+            if (now - lastViolationTime < 1500) return;
+            lastViolationTime = now;
+
+            var hfCount = document.getElementById('<%= hfViolationCount.ClientID %>');
+            var count = parseInt(hfCount.value || "0") + 1;
+            hfCount.value = count;
+            document.getElementById('<%= lblViolationCount.ClientID %>').innerText = count;
+
+            if (count >= 3) {
+                alert("SECURITY VIOLATION (" + count + "/3): " + reason + "\nMaximum limit reached! Your quiz is being auto-submitted.");
+                document.getElementById('<%= btnSideSubmit.ClientID %>').click();
+            } else {
+                alert("WARNING! Violation (" + count + "/3): " + reason + "\nDo NOT switch tabs or press Alt+Tab during the exam.");
+                document.getElementById('<%= btnLogViolation.ClientID %>').click();
+            }
+        }
+
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden && isExamActive) {
+                triggerViolation("Browser Tab Switched or Minimized");
+            }
+        });
+
+        window.addEventListener("blur", function () {
+            if (isExamActive) {
+                triggerViolation("Window Focus Lost (Alt+Tab or External App Opened)");
+            }
+        });
     </script>
 
 </asp:Content>

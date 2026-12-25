@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -23,36 +23,56 @@ namespace Secure_Paper_Evalution_System.Student
 
         void AddLog(string msg)
         {
-            DataTable dtLog = ViewState["ActivityLog"] as DataTable;
-            if (dtLog == null)
+            DataSet dsLog = ViewState["ActivityLog"] as DataSet;
+            if (dsLog == null)
             {
-                dtLog = new DataTable();
-                dtLog.Columns.Add("ActivityTime");
-                dtLog.Columns.Add("ActivityDescription");
+                dsLog = new DataSet();
+                dsLog.Tables.Add();
+                dsLog.Tables[0].Columns.Add("ActivityTime");
+                dsLog.Tables[0].Columns.Add("ActivityDescription");
             }
-            dtLog.Rows.Add(DateTime.Now.ToString("hh:mm:ss tt"), msg);
-            ViewState["ActivityLog"] = dtLog;
-            gvActivityLog.DataSource = dtLog;
+            dsLog.Tables[0].Rows.Add(DateTime.Now.ToString("hh:mm:ss tt"), msg);
+            ViewState["ActivityLog"] = dsLog;
+            gvActivityLog.DataSource = dsLog;
             gvActivityLog.DataBind();
+        }
+
+        bool IsAlreadyAttempted(int paperId)
+        {
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            cmd = new SqlCommand("select count(*) from QuizResult_tbl where PaperID=" + paperId + " and StudentName='" + name + "'", con);
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
+            return count > 0;
         }
 
         void LoadTheorySchedule()
         {
             startcon();
 
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            string notAttempted = " and PaperID not in (select isnull(PaperID,0) from QuizResult_tbl where StudentName='" + name + "')";
+
             if (Request.QueryString["PaperID"] != null)
             {
                 int pid = Convert.ToInt32(Request.QueryString["PaperID"]);
+                if (IsAlreadyAttempted(pid))
+                {
+                    lblLockHeading.Text = "Theory Exam Already Submitted";
+                    lblLockMessage.CssClass = "alert alert-info d-block text-start small mb-4";
+                    lblLockMessage.Text = "You have already submitted this theory exam.";
+                    btnStartExam.Enabled = false;
+                    return;
+                }
                 da = new SqlDataAdapter("select * from QuestionPaper_tbl where PaperID=" + pid + " and ExamType='Theory' and ApprovalStatus='Approved'", con);
             }
             else if (Request.QueryString["Subject"] != null)
             {
                 string subj = Request.QueryString["Subject"].ToString();
-                da = new SqlDataAdapter("select top 1 * from QuestionPaper_tbl where Subject='" + subj + "' and ExamType='Theory' and ApprovalStatus='Approved' order by PaperID desc", con);
+                da = new SqlDataAdapter("select top 1 * from QuestionPaper_tbl where Subject='" + subj + "' and ExamType='Theory' and ApprovalStatus='Approved'" + notAttempted + " order by PaperID desc", con);
             }
             else
             {
-                da = new SqlDataAdapter("select top 1 * from QuestionPaper_tbl where ExamType='Theory' and ApprovalStatus='Approved' order by PaperID desc", con);
+                da = new SqlDataAdapter("select top 1 * from QuestionPaper_tbl where ExamType='Theory' and ApprovalStatus='Approved'" + notAttempted + " order by PaperID desc", con);
             }
 
             ds = new DataSet();
@@ -139,6 +159,11 @@ namespace Secure_Paper_Evalution_System.Student
                 btnTopSubmit.Visible = true;
 
                 hfEndTime.Value = DateTime.Parse(examDate + " " + endTime).ToString("yyyy-MM-ddTHH:mm:ss");
+                hfViolationCount.Value = "0";
+                ViewState["LoggedViolations"] = 0;
+
+                emp.record_exam_start(lblExamTitle.Text);
+
                 AddLog("AES-256 Theory Paper Decrypted & Exam Started");
             }
             else
@@ -157,6 +182,18 @@ namespace Secure_Paper_Evalution_System.Student
         {
             int count = Convert.ToInt32(hfViolationCount.Value);
             lblViolationCount.Text = count.ToString();
+
+            int logged = ViewState["LoggedViolations"] != null ? Convert.ToInt32(ViewState["LoggedViolations"]) : 0;
+            if (count > logged)
+            {
+                startcon();
+                for (int i = logged; i < count; i++)
+                {
+                    emp.record_tab_violation(lblExamTitle.Text);
+                }
+                ViewState["LoggedViolations"] = count;
+            }
+
             AddLog("Security Warning #" + count + ": Tab Switch / Alt+Tab Detected");
         }
 
@@ -164,10 +201,20 @@ namespace Secure_Paper_Evalution_System.Student
         {
             startcon();
             int paperId = Convert.ToInt32(ViewState["PaperID"]);
-            string studentName = Session["FullName"] != null ? Session["FullName"].ToString() : "Student";
-            string enrollmentNo = Session["EnrollmentNo"] != null ? Session["EnrollmentNo"].ToString() : "";
+            string studentName = Session["FullName"] != null ? Session["FullName"].ToString().Replace("'", "''") : "Student";
+            string enrollmentNo = Session["EnrollmentNo"] != null ? Session["EnrollmentNo"].ToString().Replace("'", "''") : "";
             string submittedDate = DateTime.Now.ToString("yyyy-MM-dd");
             string ansText = txtTheoryAnswer.Text.Trim().Replace("'", "''");
+
+            // Record any unlogged violation (e.g., 3rd violation auto-submit)
+            int count = 0;
+            int.TryParse(hfViolationCount.Value, out count);
+            int logged = ViewState["LoggedViolations"] != null ? Convert.ToInt32(ViewState["LoggedViolations"]) : 0;
+            for (int i = logged; i < count; i++)
+            {
+                emp.record_tab_violation(lblExamTitle.Text);
+            }
+            emp.record_exam_complete(lblExamTitle.Text);
 
             cmd = new SqlCommand("insert into QuizResult_tbl (PaperID, StudentName, EnrollmentNo, TotalQuestions, CorrectAnswers, TotalMarks, ObtainedMarks, SubmittedDate, TheoryAnswer) values (" + paperId + ", '" + studentName + "', '" + enrollmentNo + "', 1, 0, 100, 0, '" + submittedDate + "', '" + ansText + "')", con);
             cmd.ExecuteNonQuery();

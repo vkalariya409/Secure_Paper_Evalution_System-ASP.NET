@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Evalutor/Evalutor.Master" AutoEventWireup="true" CodeBehind="Paper_Evalution.aspx.cs" Inherits="Secure_Paper_Evalution_System.Evalutor.Paper_Evalution" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Evalutor/Evalutor.Master" AutoEventWireup="true" CodeBehind="Paper_Evalution.aspx.cs" Inherits="Secure_Paper_Evalution_System.Evalutor.Paper_Evalution" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Paper Evaluation
@@ -81,6 +81,33 @@
 </asp:Content>
 
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+
+    <!-- Empty State: No Pending Papers / Already Declared -->
+    <asp:Panel ID="pnlNoPending" runat="server" Visible="false">
+        <div class="card shadow-sm border-0 rounded-4 p-5 text-center mx-auto my-5" style="max-width: 560px;">
+            <div class="text-success fs-1 mb-3">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h4 class="fw-bold mb-2">
+                <asp:Label ID="lblNoPendingTitle" runat="server" Text="No Pending Papers to Evaluate"></asp:Label>
+            </h4>
+            <p class="text-muted small mb-4">
+                <asp:Label ID="lblNoPendingMsg" runat="server" Text="All submitted answer sheets have already been evaluated and their results have been declared."></asp:Label>
+            </p>
+            <div class="d-flex justify-content-center gap-2">
+                <asp:HyperLink ID="lnkEmptyAnswerSheets" runat="server"
+                    NavigateUrl="~/Evalutor/Answer_Sheets.aspx"
+                    CssClass="btn btn-sp-primary btn-sm px-3">
+                    <i class="bi bi-files me-1"></i> Answer Sheets
+                </asp:HyperLink>
+                <asp:HyperLink ID="lnkEmptyDashboard" runat="server"
+                    NavigateUrl="~/Evalutor/Dashboard.aspx"
+                    CssClass="btn btn-sp-secondary btn-sm px-3">
+                    <i class="bi bi-grid me-1"></i> Dashboard
+                </asp:HyperLink>
+            </div>
+        </div>
+    </asp:Panel>
 
     <!-- STEP 1: OTP Security Gate -->
     <asp:Panel ID="pnlOtpVerification" runat="server" Visible="true">

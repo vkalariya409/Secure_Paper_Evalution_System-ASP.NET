@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Evalutor/Evalutor.Master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="Secure_Paper_Evalution_System.Evalutor.Dashboard" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Evalutor/Evalutor.Master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="Secure_Paper_Evalution_System.Evalutor.Dashboard" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Evaluator Dashboard
@@ -27,7 +27,7 @@
 
 <asp:Content ID="Content5" ContentPlaceHolderID="PageActions" runat="server">
     <asp:HyperLink ID="lnkStartEvaluation" runat="server"
-        NavigateUrl="~/Evalutor/Paper_Evaluation.aspx"
+        NavigateUrl="~/Evalutor/Paper_Evalution.aspx"
         CssClass="btn btn-sp-primary">
 
         <i class="bi bi-play-circle-fill me-1"></i>

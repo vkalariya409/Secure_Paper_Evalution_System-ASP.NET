@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -12,6 +12,8 @@ namespace Secure_Paper_Evalution_System.Student
         User_bl emp;
         SqlConnection con;
         SqlCommand cmd;
+        SqlDataAdapter da;
+        DataSet ds;
 
         void startcon()
         {
@@ -19,23 +21,53 @@ namespace Secure_Paper_Evalution_System.Student
             con = emp.getcon();
         }
 
+        bool IsAlreadyAttempted(int paperId)
+        {
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            cmd = new SqlCommand("select count(*) from QuizResult_tbl where PaperID=" + paperId + " and StudentName='" + name + "'", con);
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
+            return count > 0;
+        }
+
         void loadPracticalDetails()
         {
-            if (Request.QueryString["PaperID"] == null)
-            {
-                Response.Redirect("Upcoming_Exams.aspx");
-                return;
-            }
-
-            int paperId = Convert.ToInt32(Request.QueryString["PaperID"]);
-            ViewState["PaperID"] = paperId;
-
             startcon();
-            DataSet ds = emp.selectbyid_paper(paperId);
+
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            string notAttempted = " and PaperID not in (select isnull(PaperID,0) from QuizResult_tbl where StudentName='" + name + "')";
+
+            if (Request.QueryString["PaperID"] != null)
+            {
+                int pid = Convert.ToInt32(Request.QueryString["PaperID"]);
+                if (IsAlreadyAttempted(pid))
+                {
+                    lblScheduleMsg.Text = "You have already submitted this practical exam.";
+                    lblScheduleMsg.CssClass = "text-info fw-semibold";
+                    btnStartPractical.Enabled = false;
+                    return;
+                }
+                ds = emp.selectbyid_paper(pid);
+            }
+            else if (Request.QueryString["Subject"] != null)
+            {
+                string subj = Request.QueryString["Subject"].ToString();
+                da = new SqlDataAdapter("select top 1 * from QuestionPaper_tbl where Subject='" + subj + "' and ExamType='Practical' and ApprovalStatus='Approved'" + notAttempted + " order by PaperID desc", con);
+                ds = new DataSet();
+                da.Fill(ds);
+            }
+            else
+            {
+                da = new SqlDataAdapter("select top 1 * from QuestionPaper_tbl where ExamType='Practical' and ApprovalStatus='Approved'" + notAttempted + " order by PaperID desc", con);
+                ds = new DataSet();
+                da.Fill(ds);
+            }
 
             if (ds.Tables[0].Rows.Count > 0)
             {
                 DataRow row = ds.Tables[0].Rows[0];
+                int paperId = Convert.ToInt32(row["PaperID"]);
+                ViewState["PaperID"] = paperId;
+
                 lblExamName.Text = row["PaperName"].ToString();
                 lblSubject.Text = row["Subject"].ToString();
 
@@ -60,6 +92,12 @@ namespace Secure_Paper_Evalution_System.Student
                     lblScheduleMsg.Text = "LOCKED: This practical paper is encrypted with AES-256 and will automatically unlock only on " + examDate + " between " + startTime + " and " + endTime + ".";
                     lblScheduleMsg.CssClass = "text-danger fw-semibold";
                 }
+            }
+            else
+            {
+                lblScheduleMsg.Text = "No pending practical examination available.";
+                lblScheduleMsg.CssClass = "text-muted fw-semibold";
+                btnStartPractical.Enabled = false;
             }
         }
 
@@ -90,6 +128,11 @@ namespace Secure_Paper_Evalution_System.Student
 
                 pnlStartScreen.Visible = false;
                 pnlExamArea.Visible = true;
+                hfExamActive.Value = "1";
+                hfViolationCount.Value = "0";
+                ViewState["LoggedViolations"] = 0;
+
+                emp.record_exam_start(lblExamName.Text);
             }
             else
             {
@@ -97,9 +140,27 @@ namespace Secure_Paper_Evalution_System.Student
             }
         }
 
+        protected void btnLogViolation_Click(object sender, EventArgs e)
+        {
+            int count = Convert.ToInt32(hfViolationCount.Value);
+            int logged = ViewState["LoggedViolations"] != null ? Convert.ToInt32(ViewState["LoggedViolations"]) : 0;
+            if (count > logged)
+            {
+                startcon();
+                for (int i = logged; i < count; i++)
+                {
+                    emp.record_tab_violation(lblExamName.Text);
+                }
+                ViewState["LoggedViolations"] = count;
+            }
+        }
+
         protected void btnSubmitPractical_Click(object sender, EventArgs e)
         {
-            if (txtPracticalAnswer.Text.Trim() == "" && !fuPracticalAnswer.HasFile)
+            int violationCount = 0;
+            int.TryParse(hfViolationCount.Value, out violationCount);
+
+            if (violationCount < 3 && txtPracticalAnswer.Text.Trim() == "" && !fuPracticalAnswer.HasFile)
             {
                 Response.Write("<script>alert('Please write your practical code/solution or upload an answer file before submitting!');</script>");
                 return;
@@ -107,12 +168,12 @@ namespace Secure_Paper_Evalution_System.Student
 
             startcon();
             int paperId = Convert.ToInt32(ViewState["PaperID"]);
-            int studentId = Session["UserID"] != null ? Convert.ToInt32(Session["UserID"]) : 0;
-            string studentName = Session["FullName"] != null ? Session["FullName"].ToString() : "Student";
+            string studentName = Session["FullName"] != null ? Session["FullName"].ToString().Replace("'", "''") : "Student";
+            string enrollmentNo = Session["EnrollmentNo"] != null ? Session["EnrollmentNo"].ToString().Replace("'", "''") : "";
             string submittedDate = DateTime.Now.ToString("yyyy-MM-dd");
+            string ansText = txtPracticalAnswer.Text.Trim().Replace("'", "''");
 
             // Optional Answer File Save
-            string answerFilePath = "";
             if (fuPracticalAnswer.HasFile)
             {
                 string ansFolder = Server.MapPath("~/EncryptedPapers/StudentSubmissions/");
@@ -120,15 +181,24 @@ namespace Secure_Paper_Evalution_System.Student
                 {
                     Directory.CreateDirectory(ansFolder);
                 }
-                string fileName = "ANS_" + paperId + "_" + studentId + "_" + Path.GetFileName(fuPracticalAnswer.FileName);
+                string fileName = "ANS_" + paperId + "_" + enrollmentNo + "_" + Path.GetFileName(fuPracticalAnswer.FileName);
                 fuPracticalAnswer.SaveAs(Path.Combine(ansFolder, fileName));
-                answerFilePath = "~/EncryptedPapers/StudentSubmissions/" + fileName;
+                ansText = (ansText + "\n[Uploaded File: ~/EncryptedPapers/StudentSubmissions/" + fileName + "]").Replace("'", "''");
             }
 
-            // QuizResult_tbl ma submission record save karo (jethi Exam_History & Dashboard ma count update thay)
-            cmd = new SqlCommand("insert into QuizResult_tbl (PaperID, StudentID, StudentName, TotalQuestions, CorrectAnswers, Score, TotalMarks, SubmittedDate) values (" + paperId + ", " + studentId + ", '" + studentName + "', 1, 0, 0, 100, '" + submittedDate + "')", con);
+            // Record any unlogged violation (e.g., 3rd violation auto-submit)
+            int logged = ViewState["LoggedViolations"] != null ? Convert.ToInt32(ViewState["LoggedViolations"]) : 0;
+            for (int i = logged; i < violationCount; i++)
+            {
+                emp.record_tab_violation(lblExamName.Text);
+            }
+            emp.record_exam_complete(lblExamName.Text);
+
+            // QuizResult_tbl ma submission record save karo (actual table schema pramane)
+            cmd = new SqlCommand("insert into QuizResult_tbl (PaperID, StudentName, EnrollmentNo, TotalQuestions, CorrectAnswers, TotalMarks, ObtainedMarks, SubmittedDate, TheoryAnswer) values (" + paperId + ", '" + studentName + "', '" + enrollmentNo + "', 1, 0, 100, 0, '" + submittedDate + "', '" + ansText + "')", con);
             cmd.ExecuteNonQuery();
 
+            hfExamActive.Value = "0";
             Response.Write("<script>alert('Practical examination submitted successfully!'); window.location='Exam_History.aspx';</script>");
         }
     }

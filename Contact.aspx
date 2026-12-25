@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Contact.aspx.cs" Inherits="Secure_Paper_Evalution_System.Contact" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Contact.aspx.cs" Inherits="Secure_Paper_Evalution_System.Contact" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -29,6 +29,7 @@
                     <li class="nav-item"><a class="nav-link sp-nav-link" href="About.aspx">About</a></li>
                     <li class="nav-item"><a class="nav-link sp-nav-link" href="Index.aspx#features">Features</a></li>
                     <li class="nav-item"><a class="nav-link sp-nav-link" href="Index.aspx#departments">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link sp-nav-link" href="Index.aspx#faculty">Faculty</a></li>
                     <li class="nav-item"><a class="nav-link sp-nav-link active" href="Contact.aspx">Contact</a></li>
                     <li class="nav-item"><a class="nav-link sp-nav-link" href="FAQ.aspx">FAQ</a></li>
                 </ul>

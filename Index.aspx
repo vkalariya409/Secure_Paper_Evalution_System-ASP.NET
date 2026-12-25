@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Index.aspx.cs" Inherits="Secure_Paper_Evalution_System.Index" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Index.aspx.cs" Inherits="Secure_Paper_Evalution_System.Index" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -251,20 +251,23 @@
                 </p>
             </div>
 
-            <asp:DataList ID="dlDepartments" runat="server" RepeatColumns="4" RepeatDirection="Horizontal" CssClass="w-100">
+            <asp:DataList ID="dlDepartments" runat="server" RepeatColumns="3" RepeatDirection="Horizontal" CellPadding="0" CssClass="w-100" ItemStyle-Width="33.33%" ItemStyle-VerticalAlign="Top">
                 <ItemTemplate>
-                    <div class="p-2">
+                    <div class="p-2 h-100">
                         <div class="sp-department-card h-100">
                             <div class="sp-dept-icon">
                                 <i class="bi bi-building"></i>
                             </div>
-                            <h4 class="fw-extrabold mb-1 text-dark">
+                            <span class="sp-badge-pill sp-badge-secondary mb-2">
+                                <%# Eval("DepartmentCode") %>
+                            </span>
+                            <h5 class="fw-extrabold mb-1 text-dark">
                                 <%# Eval("DepartmentName") %>
-                            </h4>
+                            </h5>
                             <p class="text-muted small mb-3">
-                                <%# Eval("Description") %>
+                                HOD: <%# Eval("HeadOfDepartment") %>
                             </p>
-                            <span class="sp-badge-pill sp-badge-primary">
+                            <span class="sp-badge-pill sp-badge-primary mt-auto">
                                 <%# Eval("SubjectCount") %> Subjects
                             </span>
                         </div>
@@ -287,26 +290,28 @@
                 </p>
             </div>
 
-            <asp:DataList ID="dlFaculty" runat="server" RepeatColumns="3" RepeatDirection="Horizontal" CssClass="w-100">
+            <asp:DataList ID="dlFaculty" runat="server" RepeatColumns="3" RepeatDirection="Horizontal" CellPadding="0" CssClass="w-100" ItemStyle-Width="33.33%" ItemStyle-VerticalAlign="Top">
                 <ItemTemplate>
-                    <div class="p-2">
+                    <div class="p-2 h-100">
                         <div class="sp-faculty-card h-100">
                             <div class="sp-faculty-banner"></div>
 
-                            <asp:Image ID="imgFaculty" runat="server"
-                                ImageUrl='<%# Eval("ImagePath") %>'
-                                AlternateText="Faculty"
-                                CssClass="sp-faculty-avatar" />
+                            <div class="sp-faculty-avatar d-flex align-items-center justify-content-center bg-primary text-white fs-2">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
 
                             <div class="text-center p-3">
                                 <h5 class="fw-bold mb-1">
                                     <%# Eval("FacultyName") %>
                                 </h5>
-                                <p class="text-muted small mb-3">
+                                <p class="text-muted small mb-2">
                                     <%# Eval("Designation") %>
                                 </p>
+                                <p class="text-primary small mb-3">
+                                    <i class="bi bi-envelope me-1"></i><%# Eval("Email") %>
+                                </p>
                                 <div class="border-top pt-3 text-muted small">
-                                    <%# Eval("DepartmentName") %>
+                                    <i class="bi bi-building me-1"></i><%# Eval("DepartmentName") %>
                                 </div>
                             </div>
                         </div>

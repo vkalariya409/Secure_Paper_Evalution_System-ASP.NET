@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -25,45 +25,37 @@ namespace Secure_Paper_Evalution_System.Evalutor
         {
             startcon();
 
-            string query = "select qr.ResultID as AnswerSheetID, qr.StudentName, isnull(u.Department, 'General') as Department, qp.Subject, qp.PaperName as ExamName, qp.ExamType, qp.FilePath as PdfPath, case when qr.ObtainedMarks > 0 or isnull(qr.EvaluationStatus, '') = 'Evaluated' then 'Evaluated' else 'Pending' end as Status from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID left join User_tbl u on qr.StudentName = u.FullName where qp.ExamType = 'Theory' or qp.ExamType = 'Practical' order by qr.ResultID desc";
+            string query = "select qr.ResultID as AnswerSheetID, qr.StudentName, isnull(u.Department, 'General') as Department, qp.Subject, qp.PaperName as ExamName, qp.ExamType, isnull(qp.FilePath, '') as PdfPath, isnull(qr.EvaluationStatus, 'Pending') as Status from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID left join User_tbl u on qr.StudentName = u.FullName where (qp.ExamType = 'Theory' or qp.ExamType = 'Practical') and isnull(qr.EvaluationStatus, '') <> 'Evaluated'";
+
+            if (Request.QueryString["Subject"] != null)
+            {
+                query += " and qp.Subject = '" + Request.QueryString["Subject"].ToString() + "'";
+            }
+
+            query += " order by qr.ResultID desc";
 
             da = new SqlDataAdapter(query, con);
             ds = new DataSet();
             da.Fill(ds);
 
-            DataTable dt = new DataTable();
-            dt.Columns.Add("AnswerSheetID");
-            dt.Columns.Add("StudentName");
-            dt.Columns.Add("Department");
-            dt.Columns.Add("Subject");
-            dt.Columns.Add("ExamName");
-            dt.Columns.Add("ExamType");
-            dt.Columns.Add("PdfPath");
-            dt.Columns.Add("PdfName");
-            dt.Columns.Add("Status");
+            ds.Tables[0].Columns.Add("PdfName");
 
             for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
             {
-                DataRow r = ds.Tables[0].Rows[i];
-
-                string rawPath = r["PdfPath"] != DBNull.Value ? r["PdfPath"].ToString() : "";
-                string pdfUrl = rawPath != "" ? ResolveUrl(rawPath) : "#";
-                string pdfFileName = rawPath != "" ? Path.GetFileName(rawPath) : "Answer_Script.pdf";
-
-                dt.Rows.Add(
-                    r["AnswerSheetID"].ToString(),
-                    r["StudentName"].ToString(),
-                    r["Department"].ToString(),
-                    r["Subject"].ToString(),
-                    r["ExamName"].ToString(),
-                    r["ExamType"].ToString(),
-                    pdfUrl,
-                    pdfFileName,
-                    r["Status"].ToString()
-                );
+                string rawPath = ds.Tables[0].Rows[i]["PdfPath"].ToString();
+                if (rawPath != "")
+                {
+                    ds.Tables[0].Rows[i]["PdfPath"] = ResolveUrl(rawPath);
+                    ds.Tables[0].Rows[i]["PdfName"] = Path.GetFileName(rawPath);
+                }
+                else
+                {
+                    ds.Tables[0].Rows[i]["PdfPath"] = "#";
+                    ds.Tables[0].Rows[i]["PdfName"] = "Answer_Script.pdf";
+                }
             }
 
-            gvAnswerSheets.DataSource = dt;
+            gvAnswerSheets.DataSource = ds;
             gvAnswerSheets.DataBind();
         }
 

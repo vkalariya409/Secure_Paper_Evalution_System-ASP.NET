@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -26,30 +26,23 @@ namespace Secure_Paper_Evalution_System.Student
             cmd = new SqlCommand("select count(*) from Subject_tbl where Status='Active'", con);
             lblTotalSubjects.Text = cmd.ExecuteScalar().ToString();
 
-            // 2. Upcoming Exams (Admin dwara Approved thayela papers)
-            cmd = new SqlCommand("select count(*) from QuestionPaper_tbl where ApprovalStatus='Approved'", con);
-            lblUpcomingExams.Text = cmd.ExecuteScalar().ToString();
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
 
-            // 3. Completed Exams & Available Results (Logged-in Student na QuizResult_tbl mathi)
-            if (Session["UserID"] != null)
+            // 2. Upcoming Exams (not yet submitted by this student)
+            if (name != "")
             {
-                int studentId = Convert.ToInt32(Session["UserID"]);
+                cmd = new SqlCommand("select count(*) from QuestionPaper_tbl where ApprovalStatus='Approved' and PaperID not in (select isnull(PaperID, 0) from QuizResult_tbl where StudentName='" + name + "')", con);
+                lblUpcomingExams.Text = cmd.ExecuteScalar().ToString();
 
-                cmd = new SqlCommand("select count(*) from QuizResult_tbl where StudentID=" + studentId, con);
-                string completedCount = cmd.ExecuteScalar().ToString();
-
-                lblCompletedExams.Text = completedCount;
-                lblAvailableResults.Text = completedCount;
+                cmd = new SqlCommand("select count(*) from QuizResult_tbl where StudentName='" + name + "'", con);
+                string done = cmd.ExecuteScalar().ToString();
+                lblCompletedExams.Text = done;
+                lblAvailableResults.Text = done;
             }
-            else if (Session["FullName"] != null)
+            else
             {
-                string studentName = Session["FullName"].ToString();
-
-                cmd = new SqlCommand("select count(*) from QuizResult_tbl where StudentName='" + studentName + "'", con);
-                string completedCount = cmd.ExecuteScalar().ToString();
-
-                lblCompletedExams.Text = completedCount;
-                lblAvailableResults.Text = completedCount;
+                cmd = new SqlCommand("select count(*) from QuestionPaper_tbl where ApprovalStatus='Approved'", con);
+                lblUpcomingExams.Text = cmd.ExecuteScalar().ToString();
             }
         }
 

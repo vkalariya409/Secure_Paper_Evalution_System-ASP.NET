@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -66,7 +66,7 @@ namespace Secure_Paper_Evalution_System.Admin
         void fillgrid()
         {
             startcon();
-            string query = "select * from Exam_tbl where 1=1";
+            string query = "select * from Exam_tbl where Status <> 'Completed'";
 
             if (ddlFilterDept.SelectedValue != "")
             {

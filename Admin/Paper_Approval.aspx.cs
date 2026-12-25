@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
+using System.Data.SqlClient;
 using System.IO;
 
 namespace Secure_Paper_Evalution_System.Admin
@@ -12,6 +10,8 @@ namespace Secure_Paper_Evalution_System.Admin
     public partial class Paper_Approval : System.Web.UI.Page
     {
         User_bl emp;
+        DataSet ds;
+        int id;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -43,40 +43,30 @@ namespace Secure_Paper_Evalution_System.Admin
 
         void filltext()
         {
-            int id = Convert.ToInt32(ViewState["id"]);
-            var ds = emp.selectbyid_paper(id);
+            id = Convert.ToInt32(ViewState["id"]);
+            ds = emp.selectbyid_paper(id);
+
             txtPaperName.Text = ds.Tables[0].Rows[0]["PaperName"].ToString();
             txtFacultyName.Text = ds.Tables[0].Rows[0]["FacultyName"].ToString();
             txtPaperSubject.Text = ds.Tables[0].Rows[0]["Subject"].ToString();
-            string examType = ds.Tables[0].Rows[0]["ExamType"].ToString();
-            txtExamType.Text = examType;
+            txtExamType.Text = ds.Tables[0].Rows[0]["ExamType"].ToString();
             txtUploadDate.Text = ds.Tables[0].Rows[0]["UploadDate"].ToString();
             txtEncryptionStatus.Text = ds.Tables[0].Rows[0]["EncryptionStatus"].ToString();
             txtApprovalStatus.Text = ds.Tables[0].Rows[0]["ApprovalStatus"].ToString();
 
-            if (examType == "Quiz")
+            if (txtExamType.Text == "Quiz")
             {
                 divPaperFile.Visible = false;
                 divQuizPreview.Visible = true;
 
-                DataSet dsQ = emp.select_quiz_questions(id);
-                DataTable dtPreview = new DataTable();
-                dtPreview.Columns.Add("QuestionNumber");
-                dtPreview.Columns.Add("QuestionStatement");
-                dtPreview.Columns.Add("CorrectAnswer");
-                dtPreview.Columns.Add("Marks");
-
-                for (int i = 0; i < dsQ.Tables[0].Rows.Count; i++)
+                ds = emp.select_quiz_questions(id);
+                for (int i = 0; i < ds.Tables[0].Rows.Count; i++)
                 {
-                    dtPreview.Rows.Add(
-                        dsQ.Tables[0].Rows[i]["QuestionNumber"].ToString(),
-                        emp.DecryptText(dsQ.Tables[0].Rows[i]["QuestionStatement"].ToString()),
-                        emp.DecryptText(dsQ.Tables[0].Rows[i]["CorrectAnswer"].ToString()),
-                        dsQ.Tables[0].Rows[i]["Marks"].ToString()
-                    );
+                    ds.Tables[0].Rows[i]["QuestionStatement"] = emp.DecryptText(ds.Tables[0].Rows[i]["QuestionStatement"].ToString());
+                    ds.Tables[0].Rows[i]["CorrectAnswer"] = emp.DecryptText(ds.Tables[0].Rows[i]["CorrectAnswer"].ToString());
                 }
 
-                gvQuizPreview.DataSource = dtPreview;
+                gvQuizPreview.DataSource = ds;
                 gvQuizPreview.DataBind();
             }
             else
@@ -89,11 +79,12 @@ namespace Secure_Paper_Evalution_System.Admin
 
         protected void btnDownloadPaper_Click(object sender, EventArgs e)
         {
-            if (ViewState["FilePath"] == null) return;
+            if (ViewState["FilePath"] == null)
+            {
+                return;
+            }
 
-            string relativePath = ViewState["FilePath"].ToString();
-            string fullPath = Server.MapPath(relativePath);
-
+            string fullPath = Server.MapPath(ViewState["FilePath"].ToString());
             if (File.Exists(fullPath))
             {
                 startcon();
@@ -107,7 +98,7 @@ namespace Secure_Paper_Evalution_System.Admin
             }
             else
             {
-                Response.Write("<script>alert('Encrypted file not found on server!');</script>");
+                Response.Write("<script>alert('Encrypted file not found on server!')</script>");
             }
         }
 
@@ -118,13 +109,9 @@ namespace Secure_Paper_Evalution_System.Admin
 
         protected void gvPaperApproval_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            int id;
-            if (e.CommandArgument == null || !int.TryParse(e.CommandArgument.ToString(), out id))
-            {
-                return;
-            }
-
+            id = Convert.ToInt32(e.CommandArgument);
             ViewState["id"] = id;
+            startcon();
 
             if (e.CommandName == "ViewPaper")
             {
@@ -133,19 +120,16 @@ namespace Secure_Paper_Evalution_System.Admin
             }
             else if (e.CommandName == "ApprovePaper")
             {
-                startcon();
                 emp.update_paper_status(id, "Approved");
                 fillgrid();
             }
             else if (e.CommandName == "RejectPaper")
             {
-                startcon();
                 emp.update_paper_status(id, "Rejected");
                 fillgrid();
             }
             else if (e.CommandName == "DeletePaper")
             {
-                startcon();
                 emp.delete_paper(id);
                 fillgrid();
             }
@@ -154,7 +138,8 @@ namespace Secure_Paper_Evalution_System.Admin
         protected void btnApprove_Click(object sender, EventArgs e)
         {
             startcon();
-            emp.update_paper_status(Convert.ToInt32(ViewState["id"]), "Approved");
+            id = Convert.ToInt32(ViewState["id"]);
+            emp.update_paper_status(id, "Approved");
             paperModal.Attributes["class"] = "modal custom-modal-backdrop";
             fillgrid();
         }
@@ -162,7 +147,8 @@ namespace Secure_Paper_Evalution_System.Admin
         protected void btnReject_Click(object sender, EventArgs e)
         {
             startcon();
-            emp.update_paper_status(Convert.ToInt32(ViewState["id"]), "Rejected");
+            id = Convert.ToInt32(ViewState["id"]);
+            emp.update_paper_status(id, "Rejected");
             paperModal.Attributes["class"] = "modal custom-modal-backdrop";
             fillgrid();
         }
@@ -170,7 +156,8 @@ namespace Secure_Paper_Evalution_System.Admin
         protected void btnDeleteModal_Click(object sender, EventArgs e)
         {
             startcon();
-            emp.delete_paper(Convert.ToInt32(ViewState["id"]));
+            id = Convert.ToInt32(ViewState["id"]);
+            emp.delete_paper(id);
             paperModal.Attributes["class"] = "modal custom-modal-backdrop";
             fillgrid();
         }

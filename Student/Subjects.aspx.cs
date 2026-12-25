@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -85,14 +85,15 @@ namespace Secure_Paper_Evalution_System.Student
 
         void loadStudyMaterials()
         {
-            DataTable dtMat = new DataTable(); // Create an empty table to hold study material structure
-            dtMat.Columns.Add("FileName"); // Add column for file name
-            dtMat.Columns.Add("SubjectName"); // Add column for subject name
-            dtMat.Columns.Add("FileType"); // Add column for file type (e.g., PDF)
-            dtMat.Columns.Add("FilePath"); // Add column for file location path
+            ds = new DataSet();
+            ds.Tables.Add();
+            ds.Tables[0].Columns.Add("FileName");
+            ds.Tables[0].Columns.Add("SubjectName");
+            ds.Tables[0].Columns.Add("FileType");
+            ds.Tables[0].Columns.Add("FilePath");
 
-            gvStudyMaterials.DataSource = dtMat; // Assign table to the GridView
-            gvStudyMaterials.DataBind(); // Bind and display data on screen
+            gvStudyMaterials.DataSource = ds;
+            gvStudyMaterials.DataBind();
         }
 
 

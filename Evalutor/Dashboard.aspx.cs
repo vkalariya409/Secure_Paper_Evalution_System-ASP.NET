@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Data;
 using System.Data.SqlClient;
@@ -27,12 +27,12 @@ namespace Secure_Paper_Evalution_System.Evalutor
             da.Fill(ds);
             lblAssignedExams.Text = ds.Tables[0].Rows[0][0].ToString();
 
-            da = new SqlDataAdapter("select count(*) from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID where (qp.ExamType='Theory' or qp.ExamType='Practical') and qr.ObtainedMarks = 0", con);
+            da = new SqlDataAdapter("select count(*) from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID where (qp.ExamType='Theory' or qp.ExamType='Practical') and isnull(qr.EvaluationStatus, '') <> 'Evaluated'", con);
             ds = new DataSet();
             da.Fill(ds);
             lblPendingEvaluations.Text = ds.Tables[0].Rows[0][0].ToString();
 
-            da = new SqlDataAdapter("select count(*) from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID where (qp.ExamType='Theory' or qp.ExamType='Practical') and qr.ObtainedMarks > 0", con);
+            da = new SqlDataAdapter("select count(*) from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID where (qp.ExamType='Theory' or qp.ExamType='Practical') and isnull(qr.EvaluationStatus, '') = 'Evaluated'", con);
             ds = new DataSet();
             da.Fill(ds);
             lblCompletedEvaluations.Text = ds.Tables[0].Rows[0][0].ToString();

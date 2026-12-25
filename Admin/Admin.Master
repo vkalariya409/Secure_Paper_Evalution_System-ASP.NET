@@ -1,4 +1,4 @@
-﻿
+
 <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="Secure_Paper_Evalution_System.Admin.Admin" %>
 
 <!DOCTYPE html>
@@ -217,6 +217,20 @@
 
                     <!-- Navbar Right -->
                     <div class="sp-navbar-right">
+
+                        <asp:HyperLink ID="lnkViolationAlerts"
+                            runat="server"
+                            NavigateUrl="~/Admin/Exam_Monitoring.aspx"
+                            CssClass="btn btn-sm btn-light border position-relative"
+                            ToolTip="Tab-Switch Violation Notifications">
+
+                            <i class="bi bi-bell-fill text-dark"></i>
+                            <asp:Label ID="lblViolationBadge"
+                                runat="server"
+                                CssClass="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                Visible="false">0</asp:Label>
+
+                        </asp:HyperLink>
 
                         <div class="sp-user-profile">
 

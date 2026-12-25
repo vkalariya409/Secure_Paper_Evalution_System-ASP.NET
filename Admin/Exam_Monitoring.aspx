@@ -1,4 +1,4 @@
-﻿
+
 <%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Exam_Monitoring.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Exam_Monitoring" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
@@ -6,6 +6,7 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="head" runat="server">
+    <meta http-equiv="refresh" content="10" />
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="PageTitle" runat="server">
@@ -17,9 +18,26 @@
 </asp:Content>
 
 <asp:Content ID="Content5" ContentPlaceHolderID="PageActions" runat="server">
+    <asp:Button ID="btnRefresh"
+        runat="server"
+        Text="Refresh"
+        CssClass="btn btn-sp-secondary btn-sm"
+        CausesValidation="False"
+        OnClick="btnRefresh_Click" />
 </asp:Content>
 
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+
+    <!-- Live Tab-Switching Violation Notification Banner -->
+    <asp:Panel ID="pnlViolationAlert" runat="server" Visible="false" CssClass="alert alert-danger d-flex align-items-start gap-2 mb-3">
+        <i class="bi bi-exclamation-triangle-fill fs-5 mt-1"></i>
+        <div>
+            <strong>Tab-Switch Violation Alert!</strong>
+            <div>
+                <asp:Label ID="lblViolationMessage" runat="server"></asp:Label>
+            </div>
+        </div>
+    </asp:Panel>
 
 <%--     Active and Recent Examination Sessions --%>
 
@@ -86,7 +104,7 @@
                                 <asp:Label ID="lblViolations"
                                     runat="server"
                                     Text='<%# Eval("Violations") %>'
-                                    CssClass="badge-sp">
+                                    CssClass='<%# Convert.ToInt32(Eval("Violations")) > 0 ? "badge-sp danger" : "badge-sp success" %>'>
                                 </asp:Label>
 
                             </ItemTemplate>
@@ -101,7 +119,7 @@
                                 <asp:Label ID="lblExamStatus"
                                     runat="server"
                                     Text='<%# Eval("Status") %>'
-                                    CssClass="badge-sp">
+                                    CssClass='<%# Eval("Status").ToString() == "Live" ? "badge-sp warning" : "badge-sp success" %>'>
                                 </asp:Label>
 
                             </ItemTemplate>

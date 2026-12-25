@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Theory Examination" Language="C#" MasterPageFile="~/Student/Student.master" AutoEventWireup="true" CodeBehind="Theory_Exam.aspx.cs" Inherits="Secure_Paper_Evalution_System.Student.Theory_Exam" %>
+<%@ Page Title="Theory Examination" Language="C#" MasterPageFile="~/Student/Student.master" AutoEventWireup="true" CodeBehind="Theory_Exam.aspx.cs" Inherits="Secure_Paper_Evalution_System.Student.Theory_Exam" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Online Theory Examination - SecurePaper</title>
@@ -266,7 +266,14 @@
 
         window.addEventListener("blur", function () {
             if (isExamActive) {
-                triggerViolation("Window Focus Lost (Alt+Tab or External App Opened)");
+                setTimeout(function () {
+                    if (document.activeElement && document.activeElement.tagName === "IFRAME") {
+                        return;
+                    }
+                    if (!document.hasFocus()) {
+                        triggerViolation("Window Focus Lost (Alt+Tab or External App Opened)");
+                    }
+                }, 150);
             }
         });
     </script>

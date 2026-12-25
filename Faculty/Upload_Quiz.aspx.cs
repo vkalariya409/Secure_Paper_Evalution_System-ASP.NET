@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -22,7 +22,13 @@ namespace Secure_Paper_Evalution_System.Faculty
         void filldropdown()
         {
             con = emp.getcon();
-            da = new SqlDataAdapter("select * from Subject_tbl where Status='Active'", con);
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            string query = "select * from Subject_tbl where Status='Active'";
+            if (name != "")
+            {
+                query += " and SubjectName not in (select Subject from QuestionPaper_tbl where ExamType='Quiz' and ApprovalStatus <> 'Rejected' and FacultyName='" + name + "')";
+            }
+            da = new SqlDataAdapter(query, con);
             ds = new DataSet();
             da.Fill(ds);
 
@@ -215,6 +221,7 @@ namespace Secure_Paper_Evalution_System.Faculty
             ViewState["Questions"] = ds;
             clearQuestionBox();
             bindgrid();
+            filldropdown();
         }
     }
 }

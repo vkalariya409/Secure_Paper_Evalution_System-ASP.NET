@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Paper_Approval.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Paper_Approval" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Paper_Approval.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Paper_Approval" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Paper Approval - SecurePaper Admin
@@ -54,10 +54,10 @@
                 AutoPostBack="true"
                 OnSelectedIndexChanged="ddlApprovalFilter_SelectedIndexChanged">
 
-                <asp:ListItem Text="All Status" Value="" />
-                <asp:ListItem Text="Pending" Value="Pending" />
+                <asp:ListItem Text="Pending" Value="Pending" Selected="True" />
                 <asp:ListItem Text="Approved" Value="Approved" />
                 <asp:ListItem Text="Rejected" Value="Rejected" />
+                <asp:ListItem Text="All Status" Value="" />
 
             </asp:DropDownList>
 

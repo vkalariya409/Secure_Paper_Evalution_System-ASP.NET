@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Data;
 using System.Data.SqlClient;
@@ -21,22 +21,14 @@ namespace Secure_Paper_Evalution_System.Student
         void fillHistoryGrid()
         {
             startcon();
-            string query = "";
 
-            if (Session["UserID"] != null)
-            {
-                int studentId = Convert.ToInt32(Session["UserID"]);
-                query = "select qp.PaperName as ExamName, qp.Subject as Subject, qr.SubmittedDate as ExamDate, qp.ExamType as ExamType, 'Submitted' as SubmissionStatus from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID where qr.StudentID = " + studentId + " order by qr.ResultID desc";
-            }
-            else if (Session["FullName"] != null)
-            {
-                string studentName = Session["FullName"].ToString();
-                query = "select qp.PaperName as ExamName, qp.Subject as Subject, qr.SubmittedDate as ExamDate, qp.ExamType as ExamType, 'Submitted' as SubmissionStatus from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID where qr.StudentName = '" + studentName + "' order by qr.ResultID desc";
-            }
-            else
+            if (Session["FullName"] == null)
             {
                 return;
             }
+
+            string name = Session["FullName"].ToString();
+            string query = "select qp.PaperName as ExamName, qp.Subject as Subject, qr.SubmittedDate as ExamDate, qp.ExamType as ExamType, 'Submitted' as SubmissionStatus from QuizResult_tbl qr inner join QuestionPaper_tbl qp on qr.PaperID = qp.PaperID where qr.StudentName = '" + name + "' order by qr.ResultID desc";
 
             da = new SqlDataAdapter(query, con);
             ds = new DataSet();

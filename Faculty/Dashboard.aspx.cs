@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -45,16 +45,23 @@ namespace Secure_Paper_Evalution_System.Faculty
             da.Fill(ds);
             lblTotalStudents.Text = ds.Tables[0].Rows[0][0].ToString();
 
-            // 3. Total Scheduled Exams (Admin Timetable mathi)
-            da = new SqlDataAdapter("select count(*) from Exam_tbl", con);
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+
+            // 3. Pending Scheduled Exams
+            string examQuery = "select count(*) from Exam_tbl where Status <> 'Completed'";
+            if (name != "")
+            {
+                examQuery += " and Subject not in (select Subject from QuestionPaper_tbl where FacultyName='" + name + "' and ApprovalStatus <> 'Rejected')";
+            }
+            da = new SqlDataAdapter(examQuery, con);
             ds = new DataSet();
             da.Fill(ds);
             lblTotalExams.Text = ds.Tables[0].Rows[0][0].ToString();
 
             // 4. Uploaded Papers
-            if (Session["FullName"] != null)
+            if (name != "")
             {
-                da = new SqlDataAdapter("select count(*) from QuestionPaper_tbl where FacultyName='" + Session["FullName"].ToString() + "'", con);
+                da = new SqlDataAdapter("select count(*) from QuestionPaper_tbl where FacultyName='" + name + "'", con);
             }
             else
             {
@@ -68,11 +75,17 @@ namespace Secure_Paper_Evalution_System.Faculty
         void loadTimetable()
         {
             startcon();
-            string query = "select * from Exam_tbl";
+            string name = Session["FullName"] != null ? Session["FullName"].ToString() : "";
+            string query = "select * from Exam_tbl where Status <> 'Completed'";
+
+            if (name != "")
+            {
+                query += " and Subject not in (select Subject from QuestionPaper_tbl where FacultyName='" + name + "' and ApprovalStatus <> 'Rejected')";
+            }
 
             if (ddlDeptFilter.SelectedValue != "")
             {
-                query += " where ExamName like '" + ddlDeptFilter.SelectedValue + "%'";
+                query += " and ExamName like '" + ddlDeptFilter.SelectedValue + "%'";
             }
 
             query += " order by StartDate asc";
