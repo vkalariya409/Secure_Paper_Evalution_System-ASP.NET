@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -80,14 +80,25 @@ namespace Secure_Paper_Evalution_System.Admin
 
         void filltext()
         {
-            int id = Convert.ToInt16(ViewState["id"]);
-            var ds = emp.selectbyid_subject(id);
-            txtSubjectCode.Text = ds.Tables[0].Rows[0]["SubjectCode"].ToString();
-            txtSubjectName.Text = ds.Tables[0].Rows[0]["SubjectName"].ToString();
-            ddlSubjectDepartment.SelectedValue = ds.Tables[0].Rows[0]["Department"].ToString();
-            ddlSubjectSemester.SelectedValue = ds.Tables[0].Rows[0]["Semester"].ToString();
-            ddlSubjectFaculty.SelectedValue = ds.Tables[0].Rows[0]["FacultyName"].ToString();
-            ddlSubjectStatus.SelectedValue = ds.Tables[0].Rows[0]["Status"].ToString();
+            startcon();
+            filldropdown();
+            int id = Convert.ToInt32(ViewState["id"]);
+            DataSet dsSub = emp.selectbyid_subject(id);
+            if (dsSub.Tables[0].Rows.Count > 0)
+            {
+                txtSubjectCode.Text = dsSub.Tables[0].Rows[0]["SubjectCode"].ToString();
+                txtSubjectName.Text = dsSub.Tables[0].Rows[0]["SubjectName"].ToString();
+
+                string dept = dsSub.Tables[0].Rows[0]["Department"].ToString();
+                string sem = dsSub.Tables[0].Rows[0]["Semester"].ToString();
+                string fac = dsSub.Tables[0].Rows[0]["FacultyName"].ToString();
+                string status = dsSub.Tables[0].Rows[0]["Status"].ToString();
+
+                if (ddlSubjectDepartment.Items.FindByValue(dept) != null) ddlSubjectDepartment.SelectedValue = dept;
+                if (ddlSubjectSemester.Items.FindByValue(sem) != null) ddlSubjectSemester.SelectedValue = sem;
+                if (ddlSubjectFaculty.Items.FindByValue(fac) != null) ddlSubjectFaculty.SelectedValue = fac;
+                if (ddlSubjectStatus.Items.FindByValue(status) != null) ddlSubjectStatus.SelectedValue = status;
+            }
         }
 
         protected void btnAddSubject_Click(object sender, EventArgs e)

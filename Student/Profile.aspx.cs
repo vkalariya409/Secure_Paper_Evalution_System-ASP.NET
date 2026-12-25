@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
@@ -25,18 +25,14 @@ namespace Secure_Paper_Evalution_System.Student
             startcon();
             string query = "";
 
-            // 1. Session["UserID"] hoy to tenathi search karo
-            if (Session["UserID"] != null)
+            if (Session["U_Id"] != null)
             {
-                int uid = Convert.ToInt32(Session["UserID"]);
-                query = "select * from User_tbl where UserID=" + uid;
+                query = "select * from User_tbl where U_Id=" + Session["U_Id"].ToString();
             }
-            // 2. Nahi to Session["Email"] thi search karo
             else if (Session["Email"] != null)
             {
                 query = "select * from User_tbl where Email='" + Session["Email"].ToString() + "'";
             }
-            // 3. Nahi to Session["FullName"] thi search karo
             else if (Session["FullName"] != null)
             {
                 query = "select * from User_tbl where FullName='" + Session["FullName"].ToString() + "' and Role='Student'";
@@ -53,36 +49,18 @@ namespace Secure_Paper_Evalution_System.Student
 
             if (ds.Tables[0].Rows.Count > 0)
             {
-                DataRow row = ds.Tables[0].Rows[0];
+                ViewState["U_Id"] = ds.Tables[0].Rows[0]["U_Id"].ToString();
 
-                // UserID ViewState ma save karo jethi Update vakhte kaam aave
-                if (row.Table.Columns.Contains("UserID"))
-                    ViewState["UID"] = row["UserID"].ToString();
-                else if (row.Table.Columns.Contains("Id"))
-                    ViewState["UID"] = row["Id"].ToString();
+                string fullName = ds.Tables[0].Rows[0]["FullName"].ToString();
+                string email = ds.Tables[0].Rows[0]["Email"].ToString();
+                string enrollment = ds.Tables[0].Rows[0]["EnrollmentNo"].ToString();
+                string department = ds.Tables[0].Rows[0]["Department"].ToString();
+                string semester = ds.Tables[0].Rows[0]["Semester"].ToString();
 
-                string fullName = row["FullName"].ToString();
-                string email = row["Email"].ToString();
-
-                // Enrollment column check (EnrollmentNumber or EnrollmentNo)
-                string enrollment = "N/A";
-                if (row.Table.Columns.Contains("EnrollmentNumber") && row["EnrollmentNumber"] != DBNull.Value)
-                    enrollment = row["EnrollmentNumber"].ToString();
-                else if (row.Table.Columns.Contains("EnrollmentNo") && row["EnrollmentNo"] != DBNull.Value)
-                    enrollment = row["EnrollmentNo"].ToString();
-
-                string department = (row.Table.Columns.Contains("Department") && row["Department"] != DBNull.Value)
-                    ? row["Department"].ToString() : "N/A";
-
-                string semester = (row.Table.Columns.Contains("Semester") && row["Semester"] != DBNull.Value)
-                    ? row["Semester"].ToString() : "N/A";
-
-                // Left Card Labels
                 lblStudentName.Text = fullName;
                 lblEnrollmentNumber.Text = enrollment;
                 lblStudentSemester.Text = "Semester " + semester;
 
-                // Right Form TextBoxes
                 txtEnrollmentNumber.Text = enrollment;
                 txtDepartment.Text = department;
                 txtEmail.Text = email;
@@ -100,28 +78,23 @@ namespace Secure_Paper_Evalution_System.Student
 
         protected void btnUpdateProfile_Click(object sender, EventArgs e)
         {
-            if (txtEmail.Text.Trim() == "")
+            if (txtEmail.Text == "")
             {
-                Response.Write("<script>alert('Please enter a valid Email Address!');</script>");
+                Response.Write("<script>alert('Please enter a valid Email Address!')</script>");
                 return;
             }
 
             startcon();
 
-            if (ViewState["UID"] != null)
+            if (ViewState["U_Id"] != null)
             {
-                cmd = new SqlCommand("update User_tbl set Email='" + txtEmail.Text.Trim() + "' where UserID=" + ViewState["UID"].ToString(), con);
-                cmd.ExecuteNonQuery();
-            }
-            else if (Session["FullName"] != null)
-            {
-                cmd = new SqlCommand("update User_tbl set Email='" + txtEmail.Text.Trim() + "' where FullName='" + Session["FullName"].ToString() + "'", con);
+                cmd = new SqlCommand("update User_tbl set Email='" + txtEmail.Text + "' where U_Id=" + ViewState["U_Id"].ToString(), con);
                 cmd.ExecuteNonQuery();
             }
 
-            Session["Email"] = txtEmail.Text.Trim();
+            Session["Email"] = txtEmail.Text;
             loadStudentProfile();
-            Response.Write("<script>alert('Student profile updated successfully!');</script>");
+            Response.Write("<script>alert('Student profile updated successfully!')</script>");
         }
     }
 }

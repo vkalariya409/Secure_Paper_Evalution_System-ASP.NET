@@ -1,10 +1,25 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Manage_Faculty.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Manage_Faculty" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Manage_Faculty.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Manage_Faculty" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Manage Faculty - SecurePaper Admin
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="head" runat="server">
+    <style>
+        .custom-modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            display: none;
+        }
+        .custom-modal-backdrop.show-modal {
+            display: block !important;
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="PageTitle" runat="server">
@@ -22,7 +37,8 @@
     <asp:Button ID="btnAddFaculty" runat="server"
         Text="Add Faculty"
         CssClass="btn btn-sp-primary"
-        CausesValidation="false" />
+        CausesValidation="false"
+        OnClick="btnAddFaculty_Click" />
 </asp:Content>
 
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -104,89 +120,99 @@
     </div>
 
 
-    <!-- Add / Edit Faculty Form -->
-    <div class="card mt-4">
+    <!-- Pop-up Modal for Add / Edit Faculty -->
+    <div id="facultyModal" runat="server" class="modal custom-modal-backdrop" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
 
-        <div class="card-header">
-            <span>
-                <i class="bi bi-person-plus text-primary me-2"></i>
-                Add / Edit Faculty
-            </span>
-        </div>
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-person-badge text-primary me-2"></i>
+                        <asp:Label ID="lblFacultyFormTitle" runat="server" Text="Add Faculty"></asp:Label>
+                    </h5>
+                    <asp:LinkButton ID="btnCloseModal" runat="server" CssClass="btn-close" CausesValidation="False" OnClick="btnCancelFaculty_Click"></asp:LinkButton>
+                </div>
 
-        <div class="card-body">
+                <div class="modal-body">
 
-            <div class="mb-3">
-                <asp:Label ID="lblFacultyName" runat="server"
-                    Text="Full Name"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
+                    <div class="mb-3">
+                        <asp:Label ID="lblFacultyName" runat="server"
+                            Text="Full Name"
+                            CssClass="form-label fw-semibold small">
+                        </asp:Label>
 
-                <asp:TextBox ID="txtFacultyName" runat="server"
-                    CssClass="form-control"
-                    placeholder="Faculty full name">
-                </asp:TextBox>
+                        <asp:TextBox ID="txtFacultyName" runat="server"
+                            CssClass="form-control"
+                            placeholder="Faculty full name">
+                        </asp:TextBox>
 
-                <asp:RequiredFieldValidator ID="rfvFacultyName" runat="server"
-                    ControlToValidate="txtFacultyName"
-                    ErrorMessage="Full Name is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
+                        <asp:RequiredFieldValidator ID="rfvFacultyName" runat="server"
+                            ControlToValidate="txtFacultyName"
+                            ErrorMessage="Full Name is required."
+                            CssClass="text-danger small"
+                            Display="Dynamic"
+                            ValidationGroup="Faculty">
+                        </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="mb-3">
+                        <asp:Label ID="lblEmail" runat="server"
+                            Text="Email Address"
+                            CssClass="form-label fw-semibold small">
+                        </asp:Label>
+
+                        <asp:TextBox ID="txtEmail" runat="server"
+                            TextMode="Email"
+                            CssClass="form-control"
+                            placeholder="faculty@university.edu">
+                        </asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvEmail" runat="server"
+                            ControlToValidate="txtEmail"
+                            ErrorMessage="Email Address is required."
+                            CssClass="text-danger small"
+                            Display="Dynamic"
+                            ValidationGroup="Faculty">
+                        </asp:RequiredFieldValidator>
+                    </div>
+
+                    <div class="mb-3">
+                        <asp:Label ID="lblPassword" runat="server"
+                            Text="Password"
+                            CssClass="form-label fw-semibold small">
+                        </asp:Label>
+
+                        <asp:TextBox ID="txtPassword" runat="server"
+                            CssClass="form-control"
+                            placeholder="Enter password">
+                        </asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvPassword" runat="server"
+                            ControlToValidate="txtPassword"
+                            ErrorMessage="Password is required."
+                            CssClass="text-danger small"
+                            Display="Dynamic"
+                            ValidationGroup="Faculty">
+                        </asp:RequiredFieldValidator>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <asp:Button ID="btnCancelFaculty" runat="server"
+                        Text="Cancel"
+                        CssClass="btn btn-sp-secondary"
+                        CausesValidation="false"
+                        OnClick="btnCancelFaculty_Click" />
+
+                    <asp:Button ID="btnSaveFaculty" runat="server"
+                        Text="Save Faculty"
+                        CssClass="btn btn-sp-primary"
+                        ValidationGroup="Faculty"
+                        OnClick="btnSaveFaculty_Click" />
+                </div>
+
             </div>
-
-            <div class="mb-3">
-                <asp:Label ID="lblEmail" runat="server"
-                    Text="Email Address"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
-
-                <asp:TextBox ID="txtEmail" runat="server"
-                    TextMode="Email"
-                    CssClass="form-control"
-                    placeholder="faculty@university.edu">
-                </asp:TextBox>
-
-                <asp:RequiredFieldValidator ID="rfvEmail" runat="server"
-                    ControlToValidate="txtEmail"
-                    ErrorMessage="Email Address is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
-            </div>
-
-            <div class="mb-3">
-                <asp:Label ID="lblPassword" runat="server"
-                    Text="Password"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
-
-                <asp:TextBox ID="txtPassword" runat="server"
-                    CssClass="form-control"
-                    placeholder="Enter password">
-                </asp:TextBox>
-
-                <asp:RequiredFieldValidator ID="rfvPassword" runat="server"
-                    ControlToValidate="txtPassword"
-                    ErrorMessage="Password is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic">
-                </asp:RequiredFieldValidator>
-            </div>
-
-            <div class="mt-4">
-                <asp:Button ID="btnSaveFaculty" runat="server"
-                    Text="Save Faculty"
-                    CssClass="btn btn-sp-primary"
-                    OnClick="btnSaveFaculty_Click" />
-
-                <asp:Button ID="btnCancelFaculty" runat="server"
-                    Text="Cancel"
-                    CssClass="btn btn-sp-secondary ms-2"
-                    CausesValidation="false"
-                    OnClick="btnCancelFaculty_Click" />
-            </div>
-
         </div>
     </div>
 

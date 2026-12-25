@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -54,11 +54,15 @@ namespace Secure_Paper_Evalution_System.Admin
 
         void filltext()
         {
-            int id = Convert.ToInt16(ViewState["id"]);
-            var ds = emp.selectbyid_department(id);
-            txtDepartmentCode.Text = ds.Tables[0].Rows[0]["DepartmentCode"].ToString();
-            txtDepartmentName.Text = ds.Tables[0].Rows[0]["DepartmentName"].ToString();
-            txtHeadOfDepartment.Text = ds.Tables[0].Rows[0]["HeadOfDepartment"].ToString();
+            startcon();
+            int id = Convert.ToInt32(ViewState["id"]);
+            DataSet ds = emp.selectbyid_department(id);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtDepartmentCode.Text = ds.Tables[0].Rows[0]["DepartmentCode"].ToString();
+                txtDepartmentName.Text = ds.Tables[0].Rows[0]["DepartmentName"].ToString();
+                txtHeadOfDepartment.Text = ds.Tables[0].Rows[0]["HeadOfDepartment"].ToString();
+            }
         }
 
         protected void btnAddDepartment_Click(object sender, EventArgs e)

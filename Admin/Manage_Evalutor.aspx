@@ -1,10 +1,25 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Manage_Evalutor.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Manage_Evalutor" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Manage_Evalutor.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Manage_Evalutor" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Manage Evaluators - SecurePaper Admin
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="head" runat="server">
+    <style>
+        .custom-modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            display: none;
+        }
+        .custom-modal-backdrop.show-modal {
+            display: block !important;
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="PageTitle" runat="server">
@@ -23,7 +38,8 @@
         runat="server"
         Text="Add Evaluator"
         CssClass="btn btn-sp-primary"
-        CausesValidation="False" />
+        CausesValidation="False"
+        OnClick="btnAddEvaluator_Click" />
 </asp:Content>
 
 <asp:Content ID="Content6" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -113,119 +129,123 @@
     </div>
 
 
-    <!-- Add / Edit Evaluator Form -->
-    <div class="card mt-4">
+    <!-- Pop-up Modal for Add / Edit Evaluator -->
+    <div id="evaluatorModal" runat="server" class="modal custom-modal-backdrop" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
 
-        <div class="card-header">
-            <span>
-                <i class="bi bi-pencil-square text-primary me-2"></i>
-                <asp:Label ID="lblEvaluatorFormTitle"
-                    runat="server"
-                    Text="Add / Edit Evaluator">
-                </asp:Label>
-            </span>
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square text-primary me-2"></i>
+                        <asp:Label ID="lblEvaluatorFormTitle"
+                            runat="server"
+                            Text="Add Evaluator">
+                        </asp:Label>
+                    </h5>
+                    <asp:LinkButton ID="btnCloseModal" runat="server" CssClass="btn-close" CausesValidation="False" OnClick="btnCancel_Click"></asp:LinkButton>
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- Full Name -->
+                    <div class="mb-3">
+                        <asp:Label ID="lblFullName"
+                            runat="server"
+                            Text="Full Name"
+                            AssociatedControlID="txtFullName"
+                            CssClass="form-label fw-semibold small">
+                        </asp:Label>
+
+                        <asp:TextBox ID="txtFullName"
+                            runat="server"
+                            CssClass="form-control"
+                            placeholder="Evaluator full name"
+                            MaxLength="100">
+                        </asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvFullName"
+                            runat="server"
+                            ControlToValidate="txtFullName"
+                            ErrorMessage="Full name is required."
+                            CssClass="text-danger small"
+                            Display="Dynamic"
+                            ValidationGroup="Evaluator">
+                        </asp:RequiredFieldValidator>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="mb-3">
+                        <asp:Label ID="lblEmail"
+                            runat="server"
+                            Text="Email Address"
+                            AssociatedControlID="txtEmail"
+                            CssClass="form-label fw-semibold small">
+                        </asp:Label>
+
+                        <asp:TextBox ID="txtEmail"
+                            runat="server"
+                            TextMode="Email"
+                            CssClass="form-control"
+                            placeholder="evaluator@university.edu"
+                            MaxLength="150">
+                        </asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvEmail"
+                            runat="server"
+                            ControlToValidate="txtEmail"
+                            ErrorMessage="Email address is required."
+                            CssClass="text-danger small"
+                            Display="Dynamic"
+                            ValidationGroup="Evaluator">
+                        </asp:RequiredFieldValidator>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <asp:Label ID="lblPassword"
+                            runat="server"
+                            Text="Password"
+                            AssociatedControlID="txtPassword"
+                            CssClass="form-label fw-semibold small">
+                        </asp:Label>
+
+                        <asp:TextBox ID="txtPassword"
+                            runat="server"
+                            CssClass="form-control"
+                            placeholder="Enter password"
+                            MaxLength="100">
+                        </asp:TextBox>
+
+                        <asp:RequiredFieldValidator ID="rfvPassword"
+                            runat="server"
+                            ControlToValidate="txtPassword"
+                            ErrorMessage="Password is required."
+                            CssClass="text-danger small"
+                            Display="Dynamic"
+                            ValidationGroup="Evaluator">
+                        </asp:RequiredFieldValidator>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <asp:Button ID="btnCancel"
+                        runat="server"
+                        Text="Cancel"
+                        CssClass="btn btn-sp-secondary"
+                        CausesValidation="False"
+                        OnClick="btnCancel_Click" />
+
+                    <asp:Button ID="btnSaveEvaluator"
+                        runat="server"
+                        Text="Save Evaluator"
+                        CssClass="btn btn-sp-primary"
+                        ValidationGroup="Evaluator"
+                        OnClick="btnSaveEvaluator_Click" />
+                </div>
+
+            </div>
         </div>
-
-        <div class="card-body">
-
-            <!-- Full Name -->
-            <div class="mb-3">
-                <asp:Label ID="lblFullName"
-                    runat="server"
-                    Text="Full Name"
-                    AssociatedControlID="txtFullName"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
-
-                <asp:TextBox ID="txtFullName"
-                    runat="server"
-                    CssClass="form-control"
-                    placeholder="Evaluator full name"
-                    MaxLength="100">
-                </asp:TextBox>
-
-                <asp:RequiredFieldValidator ID="rfvFullName"
-                    runat="server"
-                    ControlToValidate="txtFullName"
-                    ErrorMessage="Full name is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic"
-                    ValidationGroup="Evaluator">
-                </asp:RequiredFieldValidator>
-            </div>
-
-            <!-- Email Address -->
-            <div class="mb-3">
-                <asp:Label ID="lblEmail"
-                    runat="server"
-                    Text="Email Address"
-                    AssociatedControlID="txtEmail"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
-
-                <asp:TextBox ID="txtEmail"
-                    runat="server"
-                    TextMode="Email"
-                    CssClass="form-control"
-                    placeholder="evaluator@university.edu"
-                    MaxLength="150">
-                </asp:TextBox>
-
-                <asp:RequiredFieldValidator ID="rfvEmail"
-                    runat="server"
-                    ControlToValidate="txtEmail"
-                    ErrorMessage="Email address is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic"
-                    ValidationGroup="Evaluator">
-                </asp:RequiredFieldValidator>
-            </div>
-
-            <!-- Password -->
-            <div class="mb-3">
-                <asp:Label ID="lblPassword"
-                    runat="server"
-                    Text="Password"
-                    AssociatedControlID="txtPassword"
-                    CssClass="form-label fw-semibold small">
-                </asp:Label>
-
-                <asp:TextBox ID="txtPassword"
-                    runat="server"
-                    CssClass="form-control"
-                    placeholder="Enter password"
-                    MaxLength="100">
-                </asp:TextBox>
-
-                <asp:RequiredFieldValidator ID="rfvPassword"
-                    runat="server"
-                    ControlToValidate="txtPassword"
-                    ErrorMessage="Password is required."
-                    CssClass="text-danger small"
-                    Display="Dynamic"
-                    ValidationGroup="Evaluator">
-                </asp:RequiredFieldValidator>
-            </div>
-
-            <!-- Form Buttons -->
-            <div class="d-flex gap-2 mt-4">
-                <asp:Button ID="btnSaveEvaluator"
-                    runat="server"
-                    Text="Save Evaluator"
-                    CssClass="btn btn-sp-primary"
-                    ValidationGroup="Evaluator"
-                    OnClick="btnSaveEvaluator_Click" />
-
-                <asp:Button ID="btnCancel"
-                    runat="server"
-                    Text="Cancel"
-                    CssClass="btn btn-sp-secondary"
-                    CausesValidation="False"
-                    OnClick="btnCancel_Click" />
-            </div>
-
-        </div>
-
     </div>
 
 </asp:Content>

@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Manage_Subject.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Manage_Subject" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Manage_Subject.aspx.cs" Inherits="Secure_Paper_Evalution_System.Admin.Manage_Subject" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="TitleContent" runat="server">
     Manage Subjects - SecurePaper Admin
@@ -196,7 +196,7 @@
 
                             <asp:RequiredFieldValidator ID="rfvSubjectDepartment" runat="server"
                                 ControlToValidate="ddlSubjectDepartment"
-                                InitialValue=""
+                                InitialValue="Select Department"
                                 ErrorMessage="Please select a department."
                                 CssClass="text-danger small"
                                 Display="Dynamic"
@@ -243,7 +243,7 @@
 
                             <asp:RequiredFieldValidator ID="rfvSubjectFaculty" runat="server"
                                 ControlToValidate="ddlSubjectFaculty"
-                                InitialValue=""
+                                InitialValue="Select Faculty"
                                 ErrorMessage="Please select faculty."
                                 CssClass="text-danger small"
                                 Display="Dynamic"

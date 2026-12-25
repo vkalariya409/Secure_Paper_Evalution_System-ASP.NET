@@ -145,28 +145,40 @@ namespace Secure_Paper_Evalution_System.Admin
             if (e.CommandName == "EditExam")
             {
                 startcon();
+                loadDepartments();
                 ViewState["id"] = id;
-                var dsEdit = emp.selectbyid_exam(id);
+                DataSet dsEdit = emp.selectbyid_exam(id);
 
-                // ExamName format: "MCA - Sem 3"
-                string deptSem = dsEdit.Tables[0].Rows[0]["ExamName"].ToString();
-                string dept = deptSem.Substring(0, deptSem.IndexOf(" - Sem "));
-                string sem = deptSem.Substring(deptSem.IndexOf(" - Sem ") + 7);
+                if (dsEdit.Tables[0].Rows.Count > 0)
+                {
+                    // ExamName format: "MCA - Sem 3"
+                    string deptSem = dsEdit.Tables[0].Rows[0]["ExamName"].ToString();
+                    int pos = deptSem.IndexOf(" - Sem ");
+                    if (pos > 0)
+                    {
+                        string dept = deptSem.Substring(0, pos);
+                        string sem = deptSem.Substring(pos + 7);
+                        if (ddlModalDept.Items.FindByValue(dept) != null) ddlModalDept.SelectedValue = dept;
+                        if (ddlModalSem.Items.FindByValue(sem) != null) ddlModalSem.SelectedValue = sem;
+                        loadSubjects();
+                    }
 
-                ddlModalDept.SelectedValue = dept;
-                ddlModalSem.SelectedValue = sem;
-                loadSubjects();
+                    string subj = dsEdit.Tables[0].Rows[0]["Subject"].ToString();
+                    string type = dsEdit.Tables[0].Rows[0]["ExamType"].ToString();
+                    string slot = dsEdit.Tables[0].Rows[0]["StartTime"].ToString();
+                    string status = dsEdit.Tables[0].Rows[0]["Status"].ToString();
 
-                ddlSubject.SelectedValue = dsEdit.Tables[0].Rows[0]["Subject"].ToString();
-                ddlExamType.SelectedValue = dsEdit.Tables[0].Rows[0]["ExamType"].ToString();
-                txtStartDate.Text = Convert.ToDateTime(dsEdit.Tables[0].Rows[0]["StartDate"]).ToString("yyyy-MM-dd");
-                ddlTimeSlot.SelectedValue = dsEdit.Tables[0].Rows[0]["StartTime"].ToString();
-                txtDuration.Text = dsEdit.Tables[0].Rows[0]["Duration"].ToString();
-                ddlExamStatus.SelectedValue = dsEdit.Tables[0].Rows[0]["Status"].ToString();
+                    if (ddlSubject.Items.FindByValue(subj) != null) ddlSubject.SelectedValue = subj;
+                    if (ddlExamType.Items.FindByValue(type) != null) ddlExamType.SelectedValue = type;
+                    txtStartDate.Text = Convert.ToDateTime(dsEdit.Tables[0].Rows[0]["StartDate"]).ToString("yyyy-MM-dd");
+                    if (ddlTimeSlot.Items.FindByValue(slot) != null) ddlTimeSlot.SelectedValue = slot;
+                    txtDuration.Text = dsEdit.Tables[0].Rows[0]["Duration"].ToString();
+                    if (ddlExamStatus.Items.FindByValue(status) != null) ddlExamStatus.SelectedValue = status;
 
-                lblExamFormTitle.Text = "Edit Timetable Slot";
-                btnSaveExam.Text = "Update Slot";
-                examModal.Attributes["class"] = "modal custom-modal-backdrop show-modal";
+                    lblExamFormTitle.Text = "Edit Timetable Slot";
+                    btnSaveExam.Text = "Update Slot";
+                    examModal.Attributes["class"] = "modal custom-modal-backdrop show-modal";
+                }
             }
             else if (e.CommandName == "DeleteExam")
             {

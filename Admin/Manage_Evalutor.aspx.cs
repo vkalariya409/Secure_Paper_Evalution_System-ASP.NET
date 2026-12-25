@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -15,7 +15,10 @@ namespace Secure_Paper_Evalution_System.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             startcon();
-           fillgrid();
+            if (!IsPostBack)
+            {
+                fillgrid();
+            }
         }
 
         void startcon()
@@ -35,33 +38,55 @@ namespace Secure_Paper_Evalution_System.Admin
             txtFullName.Text = "";
             txtEmail.Text = "";
             txtPassword.Text = "";
+            lblEvaluatorFormTitle.Text = "Add Evaluator";
             btnSaveEvaluator.Text = "Save Evaluator";
+        }
+
+        void openModal()
+        {
+            evaluatorModal.Attributes["class"] = "modal custom-modal-backdrop show-modal";
+        }
+
+        void closeModal()
+        {
+            evaluatorModal.Attributes["class"] = "modal custom-modal-backdrop";
         }
 
         void filltext()
         {
-            int id = Convert.ToInt16(ViewState["id"]);
-            var ds = emp.selectbyid(id);
-            txtFullName.Text = ds.Tables[0].Rows[0]["FullName"].ToString();
-            txtEmail.Text = ds.Tables[0].Rows[0]["Email"].ToString();
-            txtPassword.Text = ds.Tables[0].Rows[0]["Password"].ToString();
+            startcon();
+            int id = Convert.ToInt32(ViewState["id"]);
+            DataSet ds = emp.selectbyid(id);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                txtFullName.Text = ds.Tables[0].Rows[0]["FullName"].ToString();
+                txtEmail.Text = ds.Tables[0].Rows[0]["Email"].ToString();
+                txtPassword.Text = ds.Tables[0].Rows[0]["Password"].ToString();
+            }
+        }
+
+        protected void btnAddEvaluator_Click(object sender, EventArgs e)
+        {
+            clear();
+            openModal();
         }
 
         protected void gvEvaluators_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "EditEvaluator")
             {
-                int id = Convert.ToInt16(e.CommandArgument);
+                int id = Convert.ToInt32(e.CommandArgument);
                 ViewState["id"] = id;
+                lblEvaluatorFormTitle.Text = "Edit Evaluator";
                 btnSaveEvaluator.Text = "Update Evaluator";
                 filltext();
+                openModal();
             }
             else if (e.CommandName == "DeleteEvaluator")
             {
-                int id = Convert.ToInt16(e.CommandArgument);
-                ViewState["id"] = id;
+                int id = Convert.ToInt32(e.CommandArgument);
                 startcon();
-                emp.delete(Convert.ToInt16(ViewState["id"]));
+                emp.delete(id);
                 fillgrid();
             }
         }
@@ -73,13 +98,15 @@ namespace Secure_Paper_Evalution_System.Admin
                 startcon();
                 emp.insert("Evaluator", txtFullName.Text, txtEmail.Text, txtPassword.Text);
                 clear();
+                closeModal();
                 fillgrid();
             }
             else
             {
                 startcon();
-                emp.update(Convert.ToInt16(ViewState["id"]), txtFullName.Text, txtEmail.Text, txtPassword.Text);
+                emp.update(Convert.ToInt32(ViewState["id"]), txtFullName.Text, txtEmail.Text, txtPassword.Text);
                 clear();
+                closeModal();
                 fillgrid();
             }
         }
@@ -87,6 +114,7 @@ namespace Secure_Paper_Evalution_System.Admin
         protected void btnCancel_Click(object sender, EventArgs e)
         {
             clear();
+            closeModal();
         }
     }
 }
